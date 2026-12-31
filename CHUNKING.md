@@ -77,3 +77,58 @@ The reranker exceeded the latency guardrail and its paired recall interval was
 entirely negative. Retain the existing default. For a future diagnostic, examine
 whether the chosen passage contains the annotated evidence before changing
 cross-encoder models. Neither the selection nor blind split was reopened.
+
+## Passage selection diagnosis
+
+[Audit and replay results](PASSAGE_DIAGNOSIS.md) cover all 62 development
+questions. The script reads the archived candidate lists and uses the same
+cross-encoder, questions, page IDs, candidate order, and top-five page grader.
+
+The first audit matches every strictly narrower FinanceBench evidence excerpt
+against the extracted page and the passage visible to the cross-encoder.
+Matching ignores whitespace and case. A discrepancy between extraction and
+annotation is recorded as an alignment failure. A whole-page quotation gives
+no passage-level reference. Reserve the aggregate counts for this strict
+matching test.
+
+The second audit uses manually marked sentences and table rows on the 13
+questions that lost recall after reranking, plus the previously reviewed 3M
+capex case. The fragments identify the page-local facts relevant to each
+question. They do not guarantee that the surrounding context is sufficient
+to answer. The label-assisted replay substitutes an existing passage that
+contains all marked fragments where one fits. A second probe can stitch
+original source lines when those fragments do not fit in one existing
+passage. This tests the effect of supplying the marked evidence. It is
+neither a deployable passage selector nor an unbiased estimate of gains.
+The same fixed candidate pool is used throughout. A gold page outside it
+can only be recovered upstream.
+
+The independent inference check repeats both input probes with one pair per
+model call. In the original batched mode, changing passage text can shift
+the logits of untouched pairs. The eval skill records its input probe and
+page-oracle ceiling with the original batched model. Its formal diagnosis
+can remain inconclusive because no prompt or stronger-model probe was run.
+
+Reproduce after building the dev passage cache in the preceding section.
+
+```sh
+python diagnose_passages.py
+python passage_report.py > PASSAGE_DIAGNOSIS.md
+python -m unittest
+```
+
+The manual review found evidence visible in seven of the 13 dropped gold
+pages. Two had the evidence in another passage and four needed spans from
+multiple passages or across a chunk boundary. Supplying the correct existing
+passage recovered the MGM EBITDAR comparison (00382). With independent pair
+scoring, the stitched input also moved the Best Buy net margin page (02608)
+from sixth to fifth. The 3M quick ratio page (00807) stayed ninth even when
+all three calculation inputs were visible. The 3M segment comparison (01865)
+already showed the marked evidence and ranked tenth. Together these examples
+show that evidence selection contributed to the regressions and that changing
+only the selected passage would leave most of them unresolved.
+
+The manual counts describe the observed regressions, not the prevalence of
+passage failures on fresh queries. This diagnostic supports keeping the
+reranker experimental and leaves the original selection and blind evaluations
+available for their recorded baseline comparisons.

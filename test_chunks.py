@@ -25,3 +25,28 @@ class PassageAudit(unittest.TestCase):
                     self.assertEqual(result[key], val)
             self.assertGreaterEqual(r["cross"]["ms"], r["fusion"]["ms"])
             self.assertGreaterEqual(r["fusion"]["ms"], r["passages"]["ms"])
+
+    def test_passage_diagnosis(self):
+        original = {r["case_id"]: r for r in map(json.loads, Path("results/chunks.jsonl").read_text().splitlines())}
+        audits = list(map(json.loads, Path("results/passage_diagnosis.jsonl").read_text().splitlines()))
+        self.assertCountEqual([r["case_id"] for r in audits], list(original))
+        for audit in audits:
+            row = original[audit["case_id"]]
+            self.assertEqual(audit["gold"], row["gold"])
+            self.assertEqual(audit["previously_regressed"], row["cross"]["outcome"] < row["fusion"]["outcome"])
+            if not audit["manual"]:
+                continue
+            self.assertEqual(audit["baseline"]["pages"], row["cross"]["pages"])
+            candidate_pages = {c["page"] for c in row["candidates"]}
+            base_logits = dict(audit["independent"]["baseline"]["ranking"])
+            for arm in ("baseline", "existing", "span_probe"):
+                for replay in (audit[arm], audit["independent"][arm]):
+                    self.assertEqual({p for p, _ in replay["ranking"]}, candidate_pages)
+                    expected = grade(replay["pages"], row["gold"], row["build"]["pages"])
+                    self.assertEqual(replay["outcome"], expected["outcome"])
+                changed = set(audit.get(
+                    "span_changed_pages" if arm == "span_probe" else arm + "_changed_pages", []))
+                self.assertTrue(changed <= candidate_pages.intersection(row["gold"]))
+                for page, logit in audit["independent"][arm]["ranking"]:
+                    if page not in changed:
+                        self.assertEqual(logit, base_logits[page])
