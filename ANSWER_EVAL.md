@@ -2,8 +2,8 @@
 
 Run the same slot-reserved router on both arms. One arm can draw excerpts
 from its first five units and the other from its first 15. Both get the same
-1,280-token evidence cap, query, passage construction, selection algorithm,
-Qwen2.5-1.5B-Instruct Q4_K_M checkpoint, and greedy generation settings.
+768-token evidence cap, query, passage construction, selection algorithm,
+Qwen2.5-0.5B-Instruct Q4_K_M checkpoint, and greedy generation settings.
 The packer scores windows once against the same fixed pool before restricting
 eligibility. Model outputs can answer with cited excerpts or abstain.
 
@@ -28,3 +28,7 @@ checks, abstention, candidate evidence coverage, packed evidence coverage,
 and p95 latency. A correct value with unverifiable citations earns no primary
 credit. The automatic citation check is conservative and depends on label
 matching. No LLM judge or answer labels enter retrieval or generation.
+
+The original 1.5B configuration took 44 seconds for a 1,011-token smoke
+prompt. Before scoring benchmark cases, the CPU run was fixed at 0.5B and
+768 evidence tokens so the entire paired sample could run locally.
