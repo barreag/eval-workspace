@@ -1,0 +1,731 @@
+{
+  "retrieval_lab_rev": "dd57044699279b53134528dfd28abd51eac93273",
+  "eval_skill_rev": "51940b28f051589cd2b438dfdb1771c8b8e53ab7",
+  "dev": {
+    "n_cases": 62,
+    "n_groups": 14,
+    "metrics": {
+      "structured": {
+        "outcome": 0.8010752688172043,
+        "complete": 0.7419354838709677,
+        "rr": 0.6231182795698925,
+        "ndcg": 0.6467271317992161,
+        "p50": 0.364,
+        "p95": 1.025846
+      },
+      "slot": {
+        "outcome": 0.8655913978494624,
+        "complete": 0.8387096774193549,
+        "rr": 0.660752688172043,
+        "ndcg": 0.7056079333997426,
+        "p50": 0.495269,
+        "p95": 1.096
+      }
+    },
+    "comparisons": {
+      "slot_vs_structured": {
+        "delta": 0.06451612903225806,
+        "ci": [
+          0.01818181818181818,
+          0.1346153846153846
+        ],
+        "confidence": 0.95,
+        "n_cases": 62,
+        "n_groups": 14,
+        "better": 6,
+        "tied": 56,
+        "worse": 0
+      },
+      "slot_vs_focus": {
+        "delta": 0.19623655913978494,
+        "ci": [
+          0.07256351465317325,
+          0.301592664092664
+        ],
+        "confidence": 0.95,
+        "n_cases": 62,
+        "n_groups": 14,
+        "better": 18,
+        "tied": 43,
+        "worse": 1
+      },
+      "slot_vs_raw": {
+        "delta": 0.45430107526881724,
+        "ci": [
+          0.26665322580645173,
+          0.6728424178895877
+        ],
+        "confidence": 0.95,
+        "n_cases": 62,
+        "n_groups": 14,
+        "better": 30,
+        "tied": 31,
+        "worse": 1
+      }
+    },
+    "multi_stmt": {
+      "n": 11,
+      "structured": 0.5606060606060606,
+      "slot": 0.9242424242424242
+    },
+    "incomplete_case_ids": [
+      "financebench_id_00499",
+      "financebench_id_01077",
+      "financebench_id_00839",
+      "financebench_id_01484",
+      "financebench_id_00669",
+      "financebench_id_01912",
+      "financebench_id_00605",
+      "financebench_id_02024",
+      "financebench_id_00215",
+      "financebench_id_00566"
+    ],
+    "gate_b_fits": [
+      {
+        "max_escaped_error": 0.05,
+        "sim_r5_90": 0.9548387096774194,
+        "sim_r5_oracle": 0.967741935483871,
+        "status": "ok",
+        "feasible": true,
+        "policy_version": "router-v1",
+        "threshold": 0.7692836609269071,
+        "escalate_all": false,
+        "constraints": {
+          "max_escaped_error": 0.05,
+          "use_upper_bound": false,
+          "confidence": 0.95,
+          "capacity": 0.6
+        },
+        "fit_metrics": {
+          "threshold": 0.7692836609269071,
+          "escalate_all": false,
+          "n": 62,
+          "coverage": 0.6935483870967742,
+          "review_load": 0.3064516129032258,
+          "expected_review_load_with_audit": 0.3064516129032258,
+          "escaped_error_rate": 0.046511627906976744,
+          "escaped_error_upper": 0.13119894382868727,
+          "escaped_error_share_of_all": 0.03225806451612903,
+          "escalation_recall": 0.8,
+          "escalation_precision": 0.42105263157894735,
+          "accepted_count": 43,
+          "escalated_count": 19
+        }
+      },
+      {
+        "max_escaped_error": 0.08,
+        "sim_r5_90": 0.9403225806451613,
+        "sim_r5_oracle": 0.9516129032258065,
+        "status": "ok",
+        "feasible": true,
+        "policy_version": "router-v1",
+        "threshold": 0.7723348648407219,
+        "escalate_all": false,
+        "constraints": {
+          "max_escaped_error": 0.08,
+          "use_upper_bound": false,
+          "confidence": 0.95,
+          "capacity": 0.6
+        },
+        "fit_metrics": {
+          "threshold": 0.7723348648407219,
+          "escalate_all": false,
+          "n": 62,
+          "coverage": 0.7096774193548387,
+          "review_load": 0.2903225806451613,
+          "expected_review_load_with_audit": 0.2903225806451613,
+          "escaped_error_rate": 0.06818181818181818,
+          "escaped_error_upper": 0.15881641504693128,
+          "escaped_error_share_of_all": 0.04838709677419355,
+          "escalation_recall": 0.7,
+          "escalation_precision": 0.3888888888888889,
+          "accepted_count": 44,
+          "escalated_count": 18
+        }
+      },
+      {
+        "max_escaped_error": 0.1,
+        "sim_r5_90": 0.9365591397849462,
+        "sim_r5_oracle": 0.946236559139785,
+        "status": "ok",
+        "feasible": true,
+        "policy_version": "router-v1",
+        "threshold": 0.7936192825784396,
+        "escalate_all": false,
+        "constraints": {
+          "max_escaped_error": 0.1,
+          "use_upper_bound": false,
+          "confidence": 0.95,
+          "capacity": 0.6
+        },
+        "fit_metrics": {
+          "threshold": 0.7936192825784396,
+          "escalate_all": false,
+          "n": 62,
+          "coverage": 0.7258064516129032,
+          "review_load": 0.27419354838709675,
+          "expected_review_load_with_audit": 0.27419354838709675,
+          "escaped_error_rate": 0.08888888888888889,
+          "escaped_error_upper": 0.18387515756890332,
+          "escaped_error_share_of_all": 0.06451612903225806,
+          "escalation_recall": 0.6,
+          "escalation_precision": 0.35294117647058826,
+          "accepted_count": 45,
+          "escalated_count": 17
+        }
+      }
+    ],
+    "dev_gate_a_fit": {
+      "status": "ok",
+      "feasible": true,
+      "policy_version": "dev-t1-to-t2-v1",
+      "threshold": 0.6225286131063796,
+      "escalate_all": false,
+      "constraints": {
+        "max_escaped_error": 0.1,
+        "use_upper_bound": false,
+        "confidence": 0.95,
+        "capacity": 0.4
+      },
+      "fit_metrics": {
+        "threshold": 0.6225286131063796,
+        "escalate_all": false,
+        "n": 62,
+        "coverage": 0.6290322580645161,
+        "review_load": 0.3709677419354839,
+        "expected_review_load_with_audit": 0.3709677419354839,
+        "escaped_error_rate": 0.02564102564102564,
+        "escaped_error_upper": 0.10708651492522817,
+        "escaped_error_share_of_all": 0.016129032258064516,
+        "escalation_recall": 0.9,
+        "escalation_precision": 0.391304347826087,
+        "accepted_count": 39,
+        "escalated_count": 23,
+        "expected_cost_per_case": 0.46774193548387094
+      }
+    }
+  },
+  "finqa": {
+    "n_cases": 768,
+    "n_groups": 88,
+    "fit_companies": [
+      "AAL",
+      "AAPL",
+      "ADI",
+      "ALXN",
+      "AMT",
+      "AON",
+      "APD",
+      "BDX",
+      "BLK",
+      "C",
+      "CAT",
+      "CDNS",
+      "CME",
+      "DISCA",
+      "DRE",
+      "ETFC",
+      "EW",
+      "FIS",
+      "GPN",
+      "HIG",
+      "HOLX",
+      "HWM",
+      "INTC",
+      "IPG",
+      "K",
+      "LKQ",
+      "MA",
+      "MO",
+      "MS",
+      "NWS",
+      "PKG",
+      "PNC",
+      "RCL",
+      "RSG",
+      "SNA",
+      "SPGI",
+      "STZ",
+      "SYY",
+      "TROW",
+      "UA",
+      "UNP",
+      "V",
+      "VNO",
+      "VTR"
+    ],
+    "test_companies": [
+      "AAP",
+      "ABMD",
+      "ALLE",
+      "AMAT",
+      "ANSS",
+      "AOS",
+      "APTV",
+      "BKR",
+      "BLL",
+      "CAG",
+      "CB",
+      "CMCSA",
+      "CNP",
+      "DISH",
+      "DVN",
+      "ETR",
+      "FBHS",
+      "FRT",
+      "GS",
+      "HII",
+      "HUM",
+      "ILMN",
+      "IP",
+      "JKHY",
+      "L",
+      "LLY",
+      "MAS",
+      "MRO",
+      "MSI",
+      "OKE",
+      "PM",
+      "PPG",
+      "RE",
+      "SLB",
+      "SNPS",
+      "STT",
+      "SWKS",
+      "TFX",
+      "TSCO",
+      "UAA",
+      "UPS",
+      "VLO",
+      "VRTX",
+      "ZBH"
+    ],
+    "n_fit_cases": 407,
+    "n_test_cases": 361,
+    "metrics": {
+      "structured": {
+        "outcome": 0.7937996031746032,
+        "complete": 0.6692708333333334,
+        "rr": 0.7182508680555556,
+        "ndcg": 0.691959965229062,
+        "p50": 0.1127695,
+        "p95": 0.211384
+      },
+      "slot": {
+        "outcome": 0.7937996031746032,
+        "complete": 0.6692708333333334,
+        "rr": 0.7182508680555556,
+        "ndcg": 0.691959965229062,
+        "p50": 0.1914235,
+        "p95": 0.334692
+      }
+    },
+    "slot_vs_structured": {
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "confidence": 0.95,
+      "n_cases": 768,
+      "n_groups": 88,
+      "better": 0,
+      "tied": 768,
+      "worse": 0
+    },
+    "cross_domain_shift": {
+      "metrics": {
+        "threshold": 0.6225286131063796,
+        "escalate_all": false,
+        "n": 768,
+        "coverage": 0.9921875,
+        "review_load": 0.0078125,
+        "expected_review_load_with_audit": 0.0078125,
+        "escaped_error_rate": 0.3333333333333333,
+        "escaped_error_upper": 0.3619689363965464,
+        "escaped_error_share_of_all": 0.3307291666666667,
+        "escalation_recall": 0.0,
+        "escalation_precision": 0.0,
+        "accepted_count": 762,
+        "escalated_count": 6,
+        "expected_cost_per_case": 1.9921875
+      },
+      "error_ok": false,
+      "capacity_ok": true,
+      "meets_constraints": false
+    },
+    "test_t1_recall": 0.8048938134810711,
+    "test_bge_recall": 0.8518005540166205,
+    "test_hyb_base_err": 0.2853185595567867,
+    "gate_a": [
+      {
+        "capacity": 0.2,
+        "fitted": {
+          "status": "ok",
+          "feasible": true,
+          "policy_version": "finqa-gateA-v1",
+          "threshold": 0.3753497803774243,
+          "escalate_all": false,
+          "constraints": {
+            "max_escaped_error": null,
+            "use_upper_bound": false,
+            "confidence": 0.95,
+            "capacity": 0.2
+          },
+          "fit_metrics": {
+            "threshold": 0.3753497803774243,
+            "escalate_all": false,
+            "n": 407,
+            "coverage": 0.8108108108108109,
+            "review_load": 0.1891891891891892,
+            "expected_review_load_with_audit": 0.1891891891891892,
+            "escaped_error_rate": 0.31212121212121213,
+            "escaped_error_upper": 0.35546141912825124,
+            "escaped_error_share_of_all": 0.25307125307125306,
+            "escalation_recall": 0.2536231884057971,
+            "escalation_precision": 0.45454545454545453,
+            "accepted_count": 330,
+            "escalated_count": 77,
+            "expected_cost_per_case": 1.7076167076167077
+          }
+        },
+        "report": {
+          "metrics": {
+            "threshold": 0.3753497803774243,
+            "escalate_all": false,
+            "n": 361,
+            "coverage": 0.7867036011080333,
+            "review_load": 0.21329639889196675,
+            "expected_review_load_with_audit": 0.21329639889196675,
+            "escaped_error_rate": 0.30633802816901406,
+            "escaped_error_upper": 0.35298277769961117,
+            "escaped_error_share_of_all": 0.2409972299168975,
+            "escalation_recall": 0.25,
+            "escalation_precision": 0.37662337662337664,
+            "accepted_count": 284,
+            "escalated_count": 77,
+            "expected_cost_per_case": 1.6592797783933517
+          },
+          "error_ok": true,
+          "capacity_ok": false,
+          "meets_constraints": false
+        },
+        "routed_recall": 0.8159741458910434,
+        "routed_p50_ms": 0.273846,
+        "routed_p95_ms": 26.134615,
+        "vs_structured": {
+          "delta": 0.0110803324099723,
+          "ci": [
+            -0.006777333274465941,
+            0.029624411260971952
+          ],
+          "confidence": 0.95,
+          "n_cases": 361,
+          "n_groups": 44,
+          "better": 13,
+          "tied": 340,
+          "worse": 8
+        }
+      },
+      {
+        "capacity": 0.35,
+        "fitted": {
+          "status": "ok",
+          "feasible": true,
+          "policy_version": "finqa-gateA-v1",
+          "threshold": 0.30099125991488374,
+          "escalate_all": false,
+          "constraints": {
+            "max_escaped_error": null,
+            "use_upper_bound": false,
+            "confidence": 0.95,
+            "capacity": 0.35
+          },
+          "fit_metrics": {
+            "threshold": 0.30099125991488374,
+            "escalate_all": false,
+            "n": 407,
+            "coverage": 0.6511056511056511,
+            "review_load": 0.3488943488943489,
+            "expected_review_load_with_audit": 0.3488943488943489,
+            "escaped_error_rate": 0.28679245283018867,
+            "escaped_error_upper": 0.3344646302998556,
+            "escaped_error_share_of_all": 0.18673218673218672,
+            "escalation_recall": 0.4492753623188406,
+            "escalation_precision": 0.43661971830985913,
+            "accepted_count": 265,
+            "escalated_count": 142,
+            "expected_cost_per_case": 1.4692874692874693
+          }
+        },
+        "report": {
+          "metrics": {
+            "threshold": 0.30099125991488374,
+            "escalate_all": false,
+            "n": 361,
+            "coverage": 0.6177285318559557,
+            "review_load": 0.38227146814404434,
+            "expected_review_load_with_audit": 0.38227146814404434,
+            "escaped_error_rate": 0.32286995515695066,
+            "escaped_error_upper": 0.3762296956367319,
+            "escaped_error_share_of_all": 0.1994459833795014,
+            "escalation_recall": 0.3793103448275862,
+            "escalation_precision": 0.3188405797101449,
+            "accepted_count": 223,
+            "escalated_count": 138,
+            "expected_cost_per_case": 1.5789473684210527
+          },
+          "error_ok": true,
+          "capacity_ok": false,
+          "meets_constraints": false
+        },
+        "routed_recall": 0.8205909510618652,
+        "routed_p50_ms": 0.330692,
+        "routed_p95_ms": 31.514846000000002,
+        "vs_structured": {
+          "delta": 0.01569713758079409,
+          "ci": [
+            -0.002798572787323886,
+            0.03561267921146953
+          ],
+          "confidence": 0.95,
+          "n_cases": 361,
+          "n_groups": 44,
+          "better": 18,
+          "tied": 331,
+          "worse": 12
+        }
+      },
+      {
+        "capacity": 0.5,
+        "fitted": {
+          "status": "ok",
+          "feasible": true,
+          "policy_version": "finqa-gateA-v1",
+          "threshold": 0.24444810823987523,
+          "escalate_all": false,
+          "constraints": {
+            "max_escaped_error": null,
+            "use_upper_bound": false,
+            "confidence": 0.95,
+            "capacity": 0.5
+          },
+          "fit_metrics": {
+            "threshold": 0.24444810823987523,
+            "escalate_all": false,
+            "n": 407,
+            "coverage": 0.5012285012285013,
+            "review_load": 0.4987714987714988,
+            "expected_review_load_with_audit": 0.4987714987714988,
+            "escaped_error_rate": 0.27941176470588236,
+            "escaped_error_upper": 0.3337155669767195,
+            "escaped_error_share_of_all": 0.14004914004914004,
+            "escalation_recall": 0.5869565217391305,
+            "escalation_precision": 0.39901477832512317,
+            "accepted_count": 204,
+            "escalated_count": 203,
+            "expected_cost_per_case": 1.339066339066339
+          }
+        },
+        "report": {
+          "metrics": {
+            "threshold": 0.24444810823987523,
+            "escalate_all": false,
+            "n": 361,
+            "coverage": 0.47368421052631576,
+            "review_load": 0.5263157894736842,
+            "expected_review_load_with_audit": 0.5263157894736842,
+            "escaped_error_rate": 0.2982456140350877,
+            "escaped_error_upper": 0.3585696972640388,
+            "escaped_error_share_of_all": 0.14127423822714683,
+            "escalation_recall": 0.5603448275862069,
+            "escalation_precision": 0.34210526315789475,
+            "accepted_count": 171,
+            "escalated_count": 190,
+            "expected_cost_per_case": 1.373961218836565
+          },
+          "error_ok": true,
+          "capacity_ok": false,
+          "meets_constraints": false
+        },
+        "routed_recall": 0.8265927977839335,
+        "routed_p50_ms": 19.318154,
+        "routed_p95_ms": 35.167692,
+        "vs_structured": {
+          "delta": 0.021698984302862417,
+          "ci": [
+            -0.003848492583849613,
+            0.055476886726243325
+          ],
+          "confidence": 0.95,
+          "n_cases": 361,
+          "n_groups": 44,
+          "better": 29,
+          "tied": 314,
+          "worse": 18
+        }
+      }
+    ],
+    "gate_b": [
+      {
+        "capacity": 0.2,
+        "fitted": {
+          "status": "ok",
+          "feasible": true,
+          "policy_version": "finqa-gateB-v1",
+          "threshold": 0.5981238098599365,
+          "escalate_all": false,
+          "constraints": {
+            "max_escaped_error": null,
+            "use_upper_bound": false,
+            "confidence": 0.95,
+            "capacity": 0.2
+          },
+          "fit_metrics": {
+            "threshold": 0.5981238098599365,
+            "escalate_all": false,
+            "n": 407,
+            "coverage": 0.800982800982801,
+            "review_load": 0.19901719901719903,
+            "expected_review_load_with_audit": 0.19901719901719903,
+            "escaped_error_rate": 0.25766871165644173,
+            "escaped_error_upper": 0.29939175677479457,
+            "escaped_error_share_of_all": 0.20638820638820637,
+            "escalation_recall": 0.288135593220339,
+            "escalation_precision": 0.41975308641975306,
+            "accepted_count": 326,
+            "escalated_count": 81,
+            "expected_cost_per_case": 1.4373464373464373
+          }
+        },
+        "report": {
+          "metrics": {
+            "threshold": 0.5981238098599365,
+            "escalate_all": false,
+            "n": 361,
+            "coverage": 0.8282548476454293,
+            "review_load": 0.17174515235457063,
+            "expected_review_load_with_audit": 0.17174515235457063,
+            "escaped_error_rate": 0.25418060200668896,
+            "escaped_error_upper": 0.2976748519117991,
+            "escaped_error_share_of_all": 0.21052631578947367,
+            "escalation_recall": 0.2621359223300971,
+            "escalation_precision": 0.43548387096774194,
+            "accepted_count": 299,
+            "escalated_count": 62,
+            "expected_cost_per_case": 1.4349030470914128
+          },
+          "error_ok": true,
+          "capacity_ok": true,
+          "meets_constraints": true
+        }
+      },
+      {
+        "capacity": 0.35,
+        "fitted": {
+          "status": "ok",
+          "feasible": true,
+          "policy_version": "finqa-gateB-v1",
+          "threshold": 0.52,
+          "escalate_all": false,
+          "constraints": {
+            "max_escaped_error": null,
+            "use_upper_bound": false,
+            "confidence": 0.95,
+            "capacity": 0.35
+          },
+          "fit_metrics": {
+            "threshold": 0.52,
+            "escalate_all": false,
+            "n": 407,
+            "coverage": 0.6535626535626535,
+            "review_load": 0.3464373464373464,
+            "expected_review_load_with_audit": 0.3464373464373464,
+            "escaped_error_rate": 0.23684210526315788,
+            "escaped_error_upper": 0.28223446520831935,
+            "escaped_error_share_of_all": 0.1547911547911548,
+            "escalation_recall": 0.4661016949152542,
+            "escalation_precision": 0.3900709219858156,
+            "accepted_count": 266,
+            "escalated_count": 141,
+            "expected_cost_per_case": 1.2751842751842752
+          }
+        },
+        "report": {
+          "metrics": {
+            "threshold": 0.52,
+            "escalate_all": false,
+            "n": 361,
+            "coverage": 0.6592797783933518,
+            "review_load": 0.3407202216066482,
+            "expected_review_load_with_audit": 0.3407202216066482,
+            "escaped_error_rate": 0.23109243697478993,
+            "escaped_error_upper": 0.2789074571680235,
+            "escaped_error_share_of_all": 0.1523545706371191,
+            "escalation_recall": 0.46601941747572817,
+            "escalation_precision": 0.3902439024390244,
+            "accepted_count": 238,
+            "escalated_count": 123,
+            "expected_cost_per_case": 1.254847645429363
+          },
+          "error_ok": true,
+          "capacity_ok": true,
+          "meets_constraints": true
+        }
+      },
+      {
+        "capacity": 0.5,
+        "fitted": {
+          "status": "ok",
+          "feasible": true,
+          "policy_version": "finqa-gateB-v1",
+          "threshold": 0.45862990111494967,
+          "escalate_all": false,
+          "constraints": {
+            "max_escaped_error": null,
+            "use_upper_bound": false,
+            "confidence": 0.95,
+            "capacity": 0.5
+          },
+          "fit_metrics": {
+            "threshold": 0.45862990111494967,
+            "escalate_all": false,
+            "n": 407,
+            "coverage": 0.5061425061425061,
+            "review_load": 0.49385749385749383,
+            "expected_review_load_with_audit": 0.49385749385749383,
+            "escaped_error_rate": 0.19902912621359223,
+            "escaped_error_upper": 0.24855760889237893,
+            "escaped_error_share_of_all": 0.10073710073710074,
+            "escalation_recall": 0.652542372881356,
+            "escalation_precision": 0.38308457711442784,
+            "accepted_count": 206,
+            "escalated_count": 201,
+            "expected_cost_per_case": 1.0982800982800982
+          }
+        },
+        "report": {
+          "metrics": {
+            "threshold": 0.45862990111494967,
+            "escalate_all": false,
+            "n": 361,
+            "coverage": 0.5678670360110804,
+            "review_load": 0.43213296398891965,
+            "expected_review_load_with_audit": 0.43213296398891965,
+            "escaped_error_rate": 0.23902439024390243,
+            "escaped_error_upper": 0.2912178020137555,
+            "escaped_error_share_of_all": 0.13573407202216067,
+            "escalation_recall": 0.5242718446601942,
+            "escalation_precision": 0.34615384615384615,
+            "accepted_count": 205,
+            "escalated_count": 156,
+            "expected_cost_per_case": 1.2465373961218837
+          },
+          "error_ok": true,
+          "capacity_ok": true,
+          "meets_constraints": true
+        }
+      }
+    ]
+  }
+}

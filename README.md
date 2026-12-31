@@ -88,3 +88,7 @@ for the separate FinQA evidence-unit and FinanceBench page experiments.
 ## Track 2: Contextual BGE-small hybrid & literature comparison
 
 [Track 2 protocol](TRACK2.md) · [FinanceBench dev and FinQA results](TRACK2_RESULTS.md) · [Recent-paper comparison](LITERATURE.md)
+
+## Multi-statement slot reservation and runtime router
+
+[Router protocol and verdict](ROUTER.md) · [FinanceBench dev and blind FinQA results](ROUTER_RESULTS.md)
