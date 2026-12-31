@@ -5,7 +5,6 @@ from pathlib import Path
 import sys
 from time import perf_counter
 
-from cross import CrossEncoder, MODEL_DIRS
 from grade import grade
 
 
@@ -18,8 +17,9 @@ def load_cases():
     archived = read_lines("results/chunks.jsonl")
     if sorted(r["case_id"] for r in archived) != sorted(dev):
         raise ValueError("Expected exactly the frozen development cases")
+    dev_ids = set(dev)
     raw = {r["financebench_id"]: r for r in read_lines("data/questions.jsonl")
-           if r["financebench_id"] in set(dev)}
+           if r["financebench_id"] in dev_ids}
     for row in archived:
         question = raw[row["case_id"]]
         assert question["doc_name"] == row["doc"]
@@ -35,6 +35,8 @@ def load_cases():
 
 
 def run():
+    from cross import CrossEncoder, MODEL_DIRS
+
     output = Path("results/rerankers.jsonl")
     if output.exists():
         raise FileExistsError("Archive the existing reranker result before replaying")

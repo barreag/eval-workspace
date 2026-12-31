@@ -76,3 +76,7 @@ for the separate FinQA evidence-unit and FinanceBench page experiments.
 ## Passage retrieval and cross-encoder reranking
 
 [Protocol and case review](CHUNKING.md) · [FinanceBench development results](CHUNK_RESULTS.md).
+
+## Reranker replacement
+
+[Reranker comparison protocol and verdict](RERANKER.md) · [FinanceBench results](RERANKER_RESULTS.md)

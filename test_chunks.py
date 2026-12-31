@@ -50,3 +50,22 @@ class PassageAudit(unittest.TestCase):
                 for page, logit in audit["independent"][arm]["ranking"]:
                     if page not in changed:
                         self.assertEqual(logit, base_logits[page])
+
+    def test_reranker_comparison(self):
+        original = {r["case_id"]: r for r in map(json.loads, Path("results/chunks.jsonl").read_text().splitlines())}
+        replay = list(map(json.loads, Path("results/rerankers.jsonl").read_text().splitlines()))
+        self.assertCountEqual([r["case_id"] for r in replay], list(original))
+        for row in replay:
+            archived = original[row["case_id"]]
+            self.assertEqual(row["minilm"]["pages"], archived["cross"]["pages"])
+            self.assertEqual(row["fusion"], archived["fusion"])
+            self.assertEqual(row["gold"], archived["gold"])
+            candidates = [c["page"] for c in archived["candidates"]]
+            for arm in ("minilm", "bge"):
+                rank = row[arm]["ranking"]
+                self.assertCountEqual([p for p, _ in rank], candidates)
+                rank_by_score = sorted(rank, key=lambda pair: (-pair[1], candidates.index(pair[0])))
+                self.assertEqual([p for p, _ in rank_by_score[:5]], row[arm]["pages"])
+                expect = grade(row[arm]["pages"], row["gold"], archived["build"]["pages"])
+                for metric, value in expect.items():
+                    self.assertEqual(row[arm][metric], value)
