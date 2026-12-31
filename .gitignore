@@ -2,3 +2,12 @@ data/
 __pycache__/
 .venv/
 mlruns/
+
+# Local API credentials
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+*.key
+*.pem
