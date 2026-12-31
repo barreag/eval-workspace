@@ -1,0 +1,14 @@
+{
+ "system_id":"retrieval-lab-v1","decision":"Choose a query policy for a five-page reading budget",
+ "baseline":"raw BM25","group_key":"company",
+ "outcome_kpi":{"kpi_id":"recall5","definition":"Mean fraction of distinct annotated pages retrieved in five","unit":"fraction","target":"positive selection CI lower bound",
+ "guardrails":[{"guardrail_id":"complete","definition":"All pages found","direction":"higher","limit":0,"max_regression":0},
+ {"guardrail_id":"p95_ratio","definition":"Warm p95 relative to raw","direction":"lower","limit":2}]},
+ "modules":[{"module_id":"search","purpose":"Rank evidence pages","standalone":"BM25.search","span":"query to ranked physical offsets",
+ "failure_modes":[{"failure_id":"miss","description":"Vocabulary, derived inputs or comparison scope obscure annotated pages","example_trace_ids":["financebench_id_03029","financebench_id_00807","financebench_id_01865"]}],
+ "primary_kpi":{"definition":"Recall at five","unit":"fraction","target":"beat raw","link_to_outcome":"direct"},
+ "guardrails":[{"guardrail_id":"coverage","definition":"Usable gold labels","direction":"higher","limit":0,"max_regression":0}],
+ "checks":[{"check_id":"valid","kind":"gate","failure_id":"miss"},{"check_id":"recall","kind":"deterministic","failure_id":"miss"}],
+ "escalation":[{"signal":"empty ranking","rule":"request manual search","runtime":true}]}],
+ "reward":{"judge_weight":0,"formula":"valid * recall"}
+}
