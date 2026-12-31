@@ -84,3 +84,7 @@ for the separate FinQA evidence-unit and FinanceBench page experiments.
 ## Track 1: Structured lexical retrieval
 
 [Track 1 protocol and verdict](TRACK1.md) · [FinanceBench dev ablation and blind FinQA results](TRACK1_RESULTS.md)
+
+## Track 2: Contextual BGE-small hybrid & literature comparison
+
+[Track 2 protocol](TRACK2.md) · [FinanceBench dev and FinQA results](TRACK2_RESULTS.md) · [Recent-paper comparison](LITERATURE.md)
