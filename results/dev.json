@@ -1,0 +1,6188 @@
+{
+  "split": "dev",
+  "revision": "7fcb037ff64ca87ac3bbbad92d025ce753b9914c",
+  "stats": {
+    "raw": {
+      "coverage": 1.0,
+      "p50": 365.5385,
+      "p95": 1124.923,
+      "outcome": 0.4112903225806452,
+      "complete": 0.4032258064516129,
+      "rr": 0.275,
+      "ndcg": 0.30872389715771537
+    },
+    "expand": {
+      "coverage": 1.0,
+      "p50": 444.8075,
+      "p95": 1452.538,
+      "outcome": 0.5887096774193549,
+      "complete": 0.5161290322580645,
+      "rr": 0.43951612903225806,
+      "ndcg": 0.4524553347801925
+    },
+    "focus": {
+      "coverage": 1.0,
+      "p50": 210.2695,
+      "p95": 465.846,
+      "outcome": 0.6693548387096774,
+      "complete": 0.5967741935483871,
+      "rr": 0.5626344086021505,
+      "ndcg": 0.5525444707674768
+    },
+    "strip": {
+      "coverage": 1.0,
+      "p50": 350.577,
+      "p95": 761.846,
+      "outcome": 0.4596774193548387,
+      "complete": 0.45161290322580644,
+      "rr": 0.2924731182795699,
+      "ndcg": 0.33391109573263233
+    }
+  },
+  "comparison": null,
+  "advance": "focus",
+  "builds": {
+    "3M_2018_10K": {
+      "seconds": 0.05138553798315115,
+      "parse": 1.9097360000014305,
+      "bytes": 294266
+    },
+    "3M_2022_10K": {
+      "seconds": 0.08728892300860025,
+      "parse": 1.2122323079966009,
+      "bytes": 431286
+    },
+    "3M_2023Q2_10Q": {
+      "seconds": 0.045377461006864905,
+      "parse": 0.5893286160135176,
+      "bytes": 189395
+    },
+    "ACTIVISIONBLIZZARD_2019_10K": {
+      "seconds": 0.05984738498227671,
+      "parse": 0.588391999976011,
+      "bytes": 299591
+    },
+    "AMERICANWATERWORKS_2020_10K": {
+      "seconds": 0.06795353899360634,
+      "parse": 0.4981569229857996,
+      "bytes": 294166
+    },
+    "AMERICANWATERWORKS_2021_10K": {
+      "seconds": 0.06268100001034327,
+      "parse": 0.5131880770204589,
+      "bytes": 323470
+    },
+    "AMERICANWATERWORKS_2022_10K": {
+      "seconds": 0.10250122999423184,
+      "parse": 1.0309263840026688,
+      "bytes": 448938
+    },
+    "BESTBUY_2017_10K": {
+      "seconds": 0.03895961501984857,
+      "parse": 0.31336092299898155,
+      "bytes": 187430
+    },
+    "BESTBUY_2019_10K": {
+      "seconds": 0.03718430799199268,
+      "parse": 0.2960803849855438,
+      "bytes": 192053
+    },
+    "BESTBUY_2023_10K": {
+      "seconds": 0.02895207700203173,
+      "parse": 0.27764176900382154,
+      "bytes": 165291
+    },
+    "BESTBUY_2024Q2_10Q": {
+      "seconds": 0.011173153994604945,
+      "parse": 0.11015630801557563,
+      "bytes": 63937
+    },
+    "COSTCO_2021_10K": {
+      "seconds": 0.022017462004441768,
+      "parse": 0.22933515399927273,
+      "bytes": 141542
+    },
+    "FOOTLOCKER_2022_8K_dated-2022-05-20": {
+      "seconds": 0.0027522309974301606,
+      "parse": 0.016618691995972767,
+      "bytes": 8703
+    },
+    "FOOTLOCKER_2022_8K_dated_2022-08-19": {
+      "seconds": 0.0074754609959200025,
+      "parse": 0.09845776998554356,
+      "bytes": 58335
+    },
+    "GENERALMILLS_2019_10K": {
+      "seconds": 0.039353845990262926,
+      "parse": 0.3915729229920544,
+      "bytes": 224627
+    },
+    "GENERALMILLS_2020_10K": {
+      "seconds": 0.05759361499804072,
+      "parse": 0.5000021540035959,
+      "bytes": 219581
+    },
+    "GENERALMILLS_2022_10K": {
+      "seconds": 0.041433231002883986,
+      "parse": 0.47526276897406206,
+      "bytes": 211695
+    },
+    "JOHNSON_JOHNSON_2022Q4_EARNINGS": {
+      "seconds": 0.009108847007155418,
+      "parse": 0.13616423102212138,
+      "bytes": 41740
+    },
+    "JOHNSON_JOHNSON_2022_10K": {
+      "seconds": 0.047439999994821846,
+      "parse": 0.6278911539993715,
+      "bytes": 269337
+    },
+    "JOHNSON_JOHNSON_2023Q2_EARNINGS": {
+      "seconds": 0.010546769015491009,
+      "parse": 0.1175209229986649,
+      "bytes": 41354
+    },
+    "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30": {
+      "seconds": 0.005896383983781561,
+      "parse": 0.10762123001040891,
+      "bytes": 38665
+    },
+    "MGMRESORTS_2018_10K": {
+      "seconds": 0.06493292399682105,
+      "parse": 0.711371693003457,
+      "bytes": 345011
+    },
+    "MGMRESORTS_2020_10K": {
+      "seconds": 0.05760646201088093,
+      "parse": 0.5310008460073732,
+      "bytes": 281032
+    },
+    "MGMRESORTS_2022Q4_EARNINGS": {
+      "seconds": 0.009303077007643878,
+      "parse": 0.10927284599165432,
+      "bytes": 36865
+    },
+    "MGMRESORTS_2022_10K": {
+      "seconds": 0.06419930700212717,
+      "parse": 0.6645086919888854,
+      "bytes": 349036
+    },
+    "MGMRESORTS_2023Q2_10Q": {
+      "seconds": 0.02142807698692195,
+      "parse": 0.1784049230045639,
+      "bytes": 107220
+    },
+    "NETFLIX_2015_10K": {
+      "seconds": 0.023713614995358512,
+      "parse": 0.19081761501729488,
+      "bytes": 139027
+    },
+    "NETFLIX_2017_10K": {
+      "seconds": 0.022311692009679973,
+      "parse": 0.20046338500105776,
+      "bytes": 139259
+    },
+    "NIKE_2018_10K": {
+      "seconds": 0.038108307984657586,
+      "parse": 0.3329383849923033,
+      "bytes": 198062
+    },
+    "NIKE_2019_10K": {
+      "seconds": 0.03808707700227387,
+      "parse": 0.30857807700522244,
+      "bytes": 196937
+    },
+    "NIKE_2021_10K": {
+      "seconds": 0.03952492299140431,
+      "parse": 0.30207607700140215,
+      "bytes": 211996
+    },
+    "NIKE_2023_10K": {
+      "seconds": 0.03795969299972057,
+      "parse": 0.32373669298249297,
+      "bytes": 198408
+    },
+    "PAYPAL_2022_10K": {
+      "seconds": 0.047066460974747315,
+      "parse": 0.4885749999957625,
+      "bytes": 243612
+    },
+    "ULTABEAUTY_2023Q4_EARNINGS": {
+      "seconds": 0.005529231013497338,
+      "parse": 0.03566576901357621,
+      "bytes": 21139
+    },
+    "ULTABEAUTY_2023_10K": {
+      "seconds": 0.0290796929912176,
+      "parse": 0.4054387689975556,
+      "bytes": 189345
+    },
+    "VERIZON_2021_10K": {
+      "seconds": 0.046029460994759575,
+      "parse": 0.4819636920001358,
+      "bytes": 237022
+    },
+    "VERIZON_2022_10K": {
+      "seconds": 0.04789723100839183,
+      "parse": 0.4770688459975645,
+      "bytes": 237773
+    }
+  },
+  "probes": [
+    {
+      "case_id": "financebench_id_03029",
+      "trace_id": "financebench_id_03029",
+      "module_id": "search",
+      "cause": "inconclusive",
+      "recommended_layer": null,
+      "fixed_by": [
+        "correct_inputs"
+      ],
+      "probes": {
+        "baseline": {
+          "mean": 0.0,
+          "scores": [
+            0.0
+          ],
+          "all_passed": false,
+          "any_passed": false
+        },
+        "correct_inputs": {
+          "mean": 1.0,
+          "scores": [
+            1.0
+          ],
+          "all_passed": true,
+          "any_passed": true
+        },
+        "substitute_correct_output": {
+          "mean": 1.0,
+          "scores": [
+            1.0
+          ],
+          "all_passed": true,
+          "any_passed": true
+        }
+      },
+      "missing_probes": [
+        "ideal_instructions",
+        "stronger_model"
+      ],
+      "errors": {},
+      "eval_check": {
+        "eval_faulty": false,
+        "reason": "Manually verified physical page"
+      },
+      "end_to_end_ceiling_gain": 1.0,
+      "reasons": [
+        "some intervention probes were missing or errored"
+      ]
+    },
+    {
+      "case_id": "financebench_id_01865",
+      "trace_id": "financebench_id_01865",
+      "module_id": "search",
+      "cause": "inconclusive",
+      "recommended_layer": null,
+      "fixed_by": [
+        "correct_inputs"
+      ],
+      "probes": {
+        "baseline": {
+          "mean": 0.0,
+          "scores": [
+            0.0
+          ],
+          "all_passed": false,
+          "any_passed": false
+        },
+        "correct_inputs": {
+          "mean": 1.0,
+          "scores": [
+            1.0
+          ],
+          "all_passed": true,
+          "any_passed": true
+        },
+        "substitute_correct_output": {
+          "mean": 1.0,
+          "scores": [
+            1.0
+          ],
+          "all_passed": true,
+          "any_passed": true
+        }
+      },
+      "missing_probes": [
+        "ideal_instructions",
+        "stronger_model"
+      ],
+      "errors": {},
+      "eval_check": {
+        "eval_faulty": false,
+        "reason": "Manually verified physical page"
+      },
+      "end_to_end_ceiling_gain": 1.0,
+      "reasons": [
+        "some intervention probes were missing or errored"
+      ]
+    },
+    {
+      "case_id": "financebench_id_00807",
+      "trace_id": "financebench_id_00807",
+      "module_id": "search",
+      "cause": "inconclusive",
+      "recommended_layer": null,
+      "fixed_by": [
+        "correct_inputs"
+      ],
+      "probes": {
+        "baseline": {
+          "mean": 0.0,
+          "scores": [
+            0.0
+          ],
+          "all_passed": false,
+          "any_passed": false
+        },
+        "correct_inputs": {
+          "mean": 1.0,
+          "scores": [
+            1.0
+          ],
+          "all_passed": true,
+          "any_passed": true
+        },
+        "substitute_correct_output": {
+          "mean": 1.0,
+          "scores": [
+            1.0
+          ],
+          "all_passed": true,
+          "any_passed": true
+        }
+      },
+      "missing_probes": [
+        "ideal_instructions",
+        "stronger_model"
+      ],
+      "errors": {},
+      "eval_check": {
+        "eval_faulty": false,
+        "reason": "Manually verified physical page"
+      },
+      "end_to_end_ceiling_gain": 1.0,
+      "reasons": [
+        "some intervention probes were missing or errored"
+      ]
+    }
+  ],
+  "runs": {
+    "raw": {
+      "financebench_id_03029": {
+        "group_id": "3M",
+        "doc": "3M_2018_10K",
+        "gold": [
+          59
+        ],
+        "pages": [
+          82,
+          48,
+          87,
+          42,
+          81
+        ],
+        "us": 618.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            59
+          ]
+        }
+      },
+      "financebench_id_04672": {
+        "group_id": "3M",
+        "doc": "3M_2018_10K",
+        "gold": [
+          57
+        ],
+        "pages": [
+          98,
+          86,
+          93,
+          105,
+          63
+        ],
+        "us": 650.769,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            57
+          ]
+        }
+      },
+      "financebench_id_00499": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          47,
+          49,
+          51
+        ],
+        "pages": [
+          14,
+          60,
+          57,
+          61,
+          38
+        ],
+        "us": 568.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            47,
+            49,
+            51
+          ]
+        }
+      },
+      "financebench_id_01226": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          26
+        ],
+        "pages": [
+          162,
+          18,
+          23,
+          95,
+          201
+        ],
+        "us": 1153.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            26
+          ]
+        }
+      },
+      "financebench_id_01865": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          24
+        ],
+        "pages": [
+          31,
+          30,
+          32,
+          9,
+          29
+        ],
+        "us": 1007.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            24
+          ]
+        }
+      },
+      "financebench_id_00807": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          4
+        ],
+        "pages": [
+          69,
+          45,
+          88,
+          87,
+          31
+        ],
+        "us": 427.924,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            4
+          ]
+        }
+      },
+      "financebench_id_00941": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          84,
+          18,
+          70,
+          69
+        ],
+        "us": 357.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01858": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          61
+        ],
+        "pages": [
+          72,
+          61,
+          69,
+          18,
+          40
+        ],
+        "us": 147.693,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_02987": {
+        "group_id": "Activision Blizzard",
+        "doc": "ACTIVISIONBLIZZARD_2019_10K",
+        "gold": [
+          68,
+          69
+        ],
+        "pages": [
+          76,
+          33,
+          174,
+          79,
+          58
+        ],
+        "us": 1179.308,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            68,
+            69
+          ]
+        }
+      },
+      "financebench_id_07966": {
+        "group_id": "Activision Blizzard",
+        "doc": "ACTIVISIONBLIZZARD_2019_10K",
+        "gold": [
+          69,
+          72
+        ],
+        "pages": [
+          58,
+          59,
+          93,
+          119,
+          94
+        ],
+        "us": 1124.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            69,
+            72
+          ]
+        }
+      },
+      "financebench_id_05718": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2020_10K",
+        "gold": [
+          85
+        ],
+        "pages": [
+          64,
+          38,
+          105,
+          65,
+          67
+        ],
+        "us": 649.538,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            85
+          ]
+        }
+      },
+      "financebench_id_04254": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2021_10K",
+        "gold": [
+          85,
+          87
+        ],
+        "pages": [
+          68,
+          89,
+          87,
+          85,
+          66
+        ],
+        "us": 719.385,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5706417189553201,
+          "missing": []
+        }
+      },
+      "financebench_id_00070": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2022_10K",
+        "gold": [
+          80,
+          81
+        ],
+        "pages": [
+          86,
+          144,
+          15,
+          17,
+          49
+        ],
+        "us": 1512.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            80,
+            81
+          ]
+        }
+      },
+      "financebench_id_02608": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2017_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          73,
+          35,
+          65,
+          80,
+          95
+        ],
+        "us": 547.385,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_04417": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2019_10K",
+        "gold": [
+          51
+        ],
+        "pages": [
+          34,
+          42,
+          56,
+          28,
+          43
+        ],
+        "us": 413.769,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            51
+          ]
+        }
+      },
+      "financebench_id_00685": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          39
+        ],
+        "pages": [
+          22,
+          7,
+          0,
+          6,
+          10
+        ],
+        "us": 333.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            39
+          ]
+        }
+      },
+      "financebench_id_01077": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          50
+        ],
+        "pages": [
+          23,
+          43,
+          28,
+          47,
+          49
+        ],
+        "us": 170.154,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            50
+          ]
+        }
+      },
+      "financebench_id_01275": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          41
+        ],
+        "pages": [
+          28,
+          41,
+          5,
+          22,
+          31
+        ],
+        "us": 246.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00288": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          19
+        ],
+        "pages": [
+          20,
+          7,
+          19,
+          23,
+          21
+        ],
+        "us": 85.539,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_00460": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          16
+        ],
+        "pages": [
+          16,
+          14,
+          13,
+          18,
+          22
+        ],
+        "us": 91.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01902": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          17
+        ],
+        "pages": [
+          16,
+          12,
+          18,
+          14,
+          17
+        ],
+        "us": 90.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_04209": {
+        "group_id": "Costco",
+        "doc": "COSTCO_2021_10K",
+        "gold": [
+          37
+        ],
+        "pages": [
+          29,
+          50,
+          44,
+          4,
+          46
+        ],
+        "us": 227.385,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            37
+          ]
+        }
+      },
+      "financebench_id_00822": {
+        "group_id": "Foot Locker",
+        "doc": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "us": 21.462,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00839": {
+        "group_id": "Foot Locker",
+        "doc": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+        "gold": [
+          1
+        ],
+        "pages": [
+          29,
+          28,
+          4,
+          7,
+          30
+        ],
+        "us": 92.308,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            1
+          ]
+        }
+      },
+      "financebench_id_04103": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2019_10K",
+        "gold": [
+          52,
+          54
+        ],
+        "pages": [
+          106,
+          61,
+          60,
+          57,
+          102
+        ],
+        "us": 655.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            52,
+            54
+          ]
+        }
+      },
+      "financebench_id_03471": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2020_10K",
+        "gold": [
+          49
+        ],
+        "pages": [
+          95,
+          94,
+          12,
+          26,
+          5
+        ],
+        "us": 629.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            49
+          ]
+        }
+      },
+      "financebench_id_04854": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2020_10K",
+        "gold": [
+          51
+        ],
+        "pages": [
+          12,
+          36,
+          16,
+          94,
+          31
+        ],
+        "us": 519.616,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            51
+          ]
+        }
+      },
+      "financebench_id_10136": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2022_10K",
+        "gold": [
+          44,
+          48
+        ],
+        "pages": [
+          17,
+          27,
+          34,
+          70,
+          51
+        ],
+        "us": 623.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            44,
+            48
+          ]
+        }
+      },
+      "financebench_id_00651": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          11,
+          4,
+          5,
+          3
+        ],
+        "us": 45.539,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01484": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          6,
+          0,
+          2,
+          19,
+          13
+        ],
+        "us": 52.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            1
+          ]
+        }
+      },
+      "financebench_id_00956": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          27
+        ],
+        "pages": [
+          0,
+          113,
+          12,
+          34,
+          27
+        ],
+        "us": 335.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00669": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          33
+        ],
+        "pages": [
+          52,
+          58,
+          135,
+          53,
+          104
+        ],
+        "us": 520.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            33
+          ]
+        }
+      },
+      "financebench_id_00711": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          45,
+          46
+        ],
+        "pages": [
+          74,
+          104,
+          39,
+          11,
+          9
+        ],
+        "us": 520.307,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            45,
+            46
+          ]
+        }
+      },
+      "financebench_id_01487": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+        "gold": [
+          9
+        ],
+        "pages": [
+          0,
+          9,
+          10,
+          5,
+          11
+        ],
+        "us": 70.77,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_01488": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          5,
+          7,
+          0,
+          11
+        ],
+        "us": 67.615,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01490": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          7,
+          5,
+          0,
+          16
+        ],
+        "us": 91.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01491": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          5,
+          7,
+          1,
+          16
+        ],
+        "us": 83.462,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04171": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2018_10K",
+        "gold": [
+          56
+        ],
+        "pages": [
+          48,
+          47,
+          114,
+          178,
+          175
+        ],
+        "us": 628.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            56
+          ]
+        }
+      },
+      "financebench_id_03849": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2020_10K",
+        "gold": [
+          64,
+          66
+        ],
+        "pages": [
+          50,
+          40,
+          9,
+          75,
+          45
+        ],
+        "us": 776.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            64,
+            66
+          ]
+        }
+      },
+      "financebench_id_00382": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          12
+        ],
+        "pages": [
+          1,
+          5,
+          3,
+          14,
+          12
+        ],
+        "us": 38.77,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_01911": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          13
+        ],
+        "pages": [
+          0,
+          6,
+          8,
+          5,
+          9
+        ],
+        "us": 51.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            13
+          ]
+        }
+      },
+      "financebench_id_01912": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          2,
+          3
+        ],
+        "pages": [
+          5,
+          6,
+          8,
+          7,
+          12
+        ],
+        "us": 35.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            2,
+            3
+          ]
+        }
+      },
+      "financebench_id_01254": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022_10K",
+        "gold": [
+          31
+        ],
+        "pages": [
+          63,
+          31,
+          47,
+          61,
+          46
+        ],
+        "us": 389.615,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00407": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2023Q2_10Q",
+        "gold": [
+          10
+        ],
+        "pages": [
+          9,
+          10,
+          37,
+          5,
+          35
+        ],
+        "us": 172.385,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_04458": {
+        "group_id": "Netflix",
+        "doc": "NETFLIX_2015_10K",
+        "gold": [
+          39,
+          41
+        ],
+        "pages": [
+          26,
+          2,
+          29,
+          46,
+          11
+        ],
+        "us": 379.461,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            39,
+            41
+          ]
+        }
+      },
+      "financebench_id_03282": {
+        "group_id": "Netflix",
+        "doc": "NETFLIX_2017_10K",
+        "gold": [
+          44
+        ],
+        "pages": [
+          30,
+          50,
+          52,
+          29,
+          49
+        ],
+        "us": 228.616,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            44
+          ]
+        }
+      },
+      "financebench_id_04302": {
+        "group_id": "Nike",
+        "doc": "NIKE_2018_10K",
+        "gold": [
+          45
+        ],
+        "pages": [
+          39,
+          74,
+          15,
+          12,
+          37
+        ],
+        "us": 586.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            45
+          ]
+        }
+      },
+      "financebench_id_03531": {
+        "group_id": "Nike",
+        "doc": "NIKE_2019_10K",
+        "gold": [
+          53
+        ],
+        "pages": [
+          76,
+          63,
+          71,
+          64,
+          68
+        ],
+        "us": 349.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            53
+          ]
+        }
+      },
+      "financebench_id_04080": {
+        "group_id": "Nike",
+        "doc": "NIKE_2021_10K",
+        "gold": [
+          58,
+          60
+        ],
+        "pages": [
+          69,
+          83,
+          50,
+          36,
+          43
+        ],
+        "us": 437.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            58,
+            60
+          ]
+        }
+      },
+      "financebench_id_01163": {
+        "group_id": "Nike",
+        "doc": "NIKE_2023_10K",
+        "gold": [
+          61
+        ],
+        "pages": [
+          61,
+          68,
+          13,
+          19,
+          47
+        ],
+        "us": 315.385,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00080": {
+        "group_id": "Paypal",
+        "doc": "PAYPAL_2022_10K",
+        "gold": [
+          60
+        ],
+        "pages": [
+          73,
+          69,
+          54,
+          1,
+          24
+        ],
+        "us": 561.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            60
+          ]
+        }
+      },
+      "financebench_id_00601": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          0,
+          3,
+          5
+        ],
+        "us": 33.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00603": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          2
+        ],
+        "pages": [
+          2,
+          7,
+          6,
+          3,
+          1
+        ],
+        "us": 37.231,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00605": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          2
+        ],
+        "pages": [
+          3,
+          7,
+          8,
+          4,
+          2
+        ],
+        "us": 38.461,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00606": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          0,
+          1,
+          3,
+          7,
+          2
+        ],
+        "us": 40.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00746": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023_10K",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          26,
+          72,
+          49,
+          79
+        ],
+        "us": 382.539,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00521": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023_10K",
+        "gold": [
+          56
+        ],
+        "pages": [
+          6,
+          41,
+          10,
+          56,
+          67
+        ],
+        "us": 233.231,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_00859": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2021_10K",
+        "gold": [
+          84
+        ],
+        "pages": [
+          84,
+          45,
+          62,
+          86,
+          85
+        ],
+        "us": 584.847,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_02024": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2021_10K",
+        "gold": [
+          62,
+          93
+        ],
+        "pages": [
+          39,
+          16,
+          11,
+          14,
+          34
+        ],
+        "us": 373.539,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            62,
+            93
+          ]
+        }
+      },
+      "financebench_id_00216": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          116,
+          117,
+          10,
+          52,
+          99
+        ],
+        "us": 565.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00215": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          22,
+          55
+        ],
+        "pages": [
+          20,
+          11,
+          22,
+          83,
+          37
+        ],
+        "us": 313.77,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00566": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          76
+        ],
+        "pages": [
+          34,
+          67,
+          81,
+          74,
+          40
+        ],
+        "us": 391.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            76
+          ]
+        }
+      }
+    },
+    "expand": {
+      "financebench_id_03029": {
+        "group_id": "3M",
+        "doc": "3M_2018_10K",
+        "gold": [
+          59
+        ],
+        "pages": [
+          48,
+          59,
+          45,
+          82,
+          38
+        ],
+        "us": 836.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_04672": {
+        "group_id": "3M",
+        "doc": "3M_2018_10K",
+        "gold": [
+          57
+        ],
+        "pages": [
+          61,
+          80,
+          98,
+          64,
+          75
+        ],
+        "us": 924.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            57
+          ]
+        }
+      },
+      "financebench_id_00499": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          47,
+          49,
+          51
+        ],
+        "pages": [
+          14,
+          60,
+          57,
+          61,
+          38
+        ],
+        "us": 528.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            47,
+            49,
+            51
+          ]
+        }
+      },
+      "financebench_id_01226": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          26
+        ],
+        "pages": [
+          19,
+          26,
+          18,
+          40,
+          120
+        ],
+        "us": 1452.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_01865": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          24
+        ],
+        "pages": [
+          31,
+          30,
+          29,
+          32,
+          18
+        ],
+        "us": 1155.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            24
+          ]
+        }
+      },
+      "financebench_id_00807": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          4
+        ],
+        "pages": [
+          45,
+          69,
+          70,
+          27,
+          23
+        ],
+        "us": 628.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            4
+          ]
+        }
+      },
+      "financebench_id_00941": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          84,
+          18,
+          70,
+          69
+        ],
+        "us": 409.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01858": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          61
+        ],
+        "pages": [
+          72,
+          5,
+          71,
+          69,
+          73
+        ],
+        "us": 261.615,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            61
+          ]
+        }
+      },
+      "financebench_id_02987": {
+        "group_id": "Activision Blizzard",
+        "doc": "ACTIVISIONBLIZZARD_2019_10K",
+        "gold": [
+          68,
+          69
+        ],
+        "pages": [
+          79,
+          68,
+          85,
+          77,
+          118
+        ],
+        "us": 1518.77,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "missing": [
+            69
+          ]
+        }
+      },
+      "financebench_id_07966": {
+        "group_id": "Activision Blizzard",
+        "doc": "ACTIVISIONBLIZZARD_2019_10K",
+        "gold": [
+          69,
+          72
+        ],
+        "pages": [
+          72,
+          50,
+          59,
+          94,
+          58
+        ],
+        "us": 1592.231,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            69
+          ]
+        }
+      },
+      "financebench_id_05718": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2020_10K",
+        "gold": [
+          85
+        ],
+        "pages": [
+          85,
+          65,
+          67,
+          49,
+          105
+        ],
+        "us": 716.615,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04254": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2021_10K",
+        "gold": [
+          85,
+          87
+        ],
+        "pages": [
+          87,
+          68,
+          54,
+          85,
+          94
+        ],
+        "us": 917.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 0.8772153153380493,
+          "missing": []
+        }
+      },
+      "financebench_id_00070": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2022_10K",
+        "gold": [
+          80,
+          81
+        ],
+        "pages": [
+          87,
+          101,
+          130,
+          81,
+          64
+        ],
+        "us": 1884.23,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.25,
+          "ndcg": 0.2640681225725909,
+          "missing": [
+            80
+          ]
+        }
+      },
+      "financebench_id_02608": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2017_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          80,
+          35,
+          55,
+          90,
+          73
+        ],
+        "us": 748.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_04417": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2019_10K",
+        "gold": [
+          51
+        ],
+        "pages": [
+          51,
+          59,
+          63,
+          43,
+          42
+        ],
+        "us": 555.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00685": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          39
+        ],
+        "pages": [
+          22,
+          31,
+          26,
+          48,
+          24
+        ],
+        "us": 452.384,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            39
+          ]
+        }
+      },
+      "financebench_id_01077": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          50
+        ],
+        "pages": [
+          23,
+          43,
+          28,
+          47,
+          49
+        ],
+        "us": 210.769,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            50
+          ]
+        }
+      },
+      "financebench_id_01275": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          41
+        ],
+        "pages": [
+          28,
+          41,
+          36,
+          29,
+          22
+        ],
+        "us": 353.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00288": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          19
+        ],
+        "pages": [
+          20,
+          7,
+          19,
+          23,
+          21
+        ],
+        "us": 125.461,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_00460": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          16
+        ],
+        "pages": [
+          16,
+          14,
+          13,
+          18,
+          22
+        ],
+        "us": 132.23,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01902": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          17
+        ],
+        "pages": [
+          16,
+          12,
+          18,
+          14,
+          17
+        ],
+        "us": 140.693,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_04209": {
+        "group_id": "Costco",
+        "doc": "COSTCO_2021_10K",
+        "gold": [
+          37
+        ],
+        "pages": [
+          50,
+          29,
+          37,
+          44,
+          46
+        ],
+        "us": 317.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_00822": {
+        "group_id": "Foot Locker",
+        "doc": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "us": 69.616,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00839": {
+        "group_id": "Foot Locker",
+        "doc": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+        "gold": [
+          1
+        ],
+        "pages": [
+          29,
+          28,
+          4,
+          7,
+          30
+        ],
+        "us": 135.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            1
+          ]
+        }
+      },
+      "financebench_id_04103": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2019_10K",
+        "gold": [
+          52,
+          54
+        ],
+        "pages": [
+          106,
+          60,
+          57,
+          54,
+          28
+        ],
+        "us": 1194.077,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.25,
+          "ndcg": 0.2640681225725909,
+          "missing": [
+            52
+          ]
+        }
+      },
+      "financebench_id_03471": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2020_10K",
+        "gold": [
+          49
+        ],
+        "pages": [
+          49,
+          95,
+          94,
+          54,
+          29
+        ],
+        "us": 749.231,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04854": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2020_10K",
+        "gold": [
+          51
+        ],
+        "pages": [
+          51,
+          27,
+          36,
+          16,
+          94
+        ],
+        "us": 756.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_10136": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2022_10K",
+        "gold": [
+          44,
+          48
+        ],
+        "pages": [
+          48,
+          26,
+          27,
+          51,
+          68
+        ],
+        "us": 929.462,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            44
+          ]
+        }
+      },
+      "financebench_id_00651": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          11,
+          4,
+          5,
+          3
+        ],
+        "us": 78.462,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01484": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          6,
+          0,
+          2,
+          19,
+          13
+        ],
+        "us": 90.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            1
+          ]
+        }
+      },
+      "financebench_id_00956": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          27
+        ],
+        "pages": [
+          0,
+          113,
+          12,
+          34,
+          27
+        ],
+        "us": 369.231,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00669": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          33
+        ],
+        "pages": [
+          52,
+          39,
+          53,
+          54,
+          43
+        ],
+        "us": 620.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            33
+          ]
+        }
+      },
+      "financebench_id_00711": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          45,
+          46
+        ],
+        "pages": [
+          74,
+          53,
+          39,
+          52,
+          104
+        ],
+        "us": 627.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            45,
+            46
+          ]
+        }
+      },
+      "financebench_id_01487": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+        "gold": [
+          9
+        ],
+        "pages": [
+          0,
+          9,
+          10,
+          5,
+          11
+        ],
+        "us": 117.462,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_01488": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          7,
+          5,
+          11,
+          0
+        ],
+        "us": 132.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01490": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          7,
+          5,
+          0,
+          16
+        ],
+        "us": 172.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01491": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          5,
+          7,
+          1,
+          11
+        ],
+        "us": 169.769,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04171": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2018_10K",
+        "gold": [
+          56
+        ],
+        "pages": [
+          48,
+          173,
+          56,
+          93,
+          47
+        ],
+        "us": 703.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_03849": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2020_10K",
+        "gold": [
+          64,
+          66
+        ],
+        "pages": [
+          66,
+          50,
+          91,
+          75,
+          72
+        ],
+        "us": 1049.307,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            64
+          ]
+        }
+      },
+      "financebench_id_00382": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          12
+        ],
+        "pages": [
+          1,
+          5,
+          3,
+          14,
+          12
+        ],
+        "us": 74.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_01911": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          13
+        ],
+        "pages": [
+          0,
+          6,
+          8,
+          5,
+          9
+        ],
+        "us": 106.539,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            13
+          ]
+        }
+      },
+      "financebench_id_01912": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          2,
+          3
+        ],
+        "pages": [
+          5,
+          6,
+          8,
+          7,
+          12
+        ],
+        "us": 69.154,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            2,
+            3
+          ]
+        }
+      },
+      "financebench_id_01254": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022_10K",
+        "gold": [
+          31
+        ],
+        "pages": [
+          61,
+          45,
+          63,
+          90,
+          46
+        ],
+        "us": 563.461,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            31
+          ]
+        }
+      },
+      "financebench_id_00407": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2023Q2_10Q",
+        "gold": [
+          10
+        ],
+        "pages": [
+          9,
+          10,
+          37,
+          5,
+          35
+        ],
+        "us": 220.693,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_04458": {
+        "group_id": "Netflix",
+        "doc": "NETFLIX_2015_10K",
+        "gold": [
+          39,
+          41
+        ],
+        "pages": [
+          26,
+          46,
+          29,
+          16,
+          41
+        ],
+        "us": 549.615,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.2,
+          "ndcg": 0.23719771276929622,
+          "missing": [
+            39
+          ]
+        }
+      },
+      "financebench_id_03282": {
+        "group_id": "Netflix",
+        "doc": "NETFLIX_2017_10K",
+        "gold": [
+          44
+        ],
+        "pages": [
+          30,
+          50,
+          49,
+          18,
+          29
+        ],
+        "us": 337.539,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            44
+          ]
+        }
+      },
+      "financebench_id_04302": {
+        "group_id": "Nike",
+        "doc": "NIKE_2018_10K",
+        "gold": [
+          45
+        ],
+        "pages": [
+          35,
+          63,
+          39,
+          55,
+          37
+        ],
+        "us": 808.307,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            45
+          ]
+        }
+      },
+      "financebench_id_03531": {
+        "group_id": "Nike",
+        "doc": "NIKE_2019_10K",
+        "gold": [
+          53
+        ],
+        "pages": [
+          63,
+          76,
+          71,
+          81,
+          68
+        ],
+        "us": 467.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            53
+          ]
+        }
+      },
+      "financebench_id_04080": {
+        "group_id": "Nike",
+        "doc": "NIKE_2021_10K",
+        "gold": [
+          58,
+          60
+        ],
+        "pages": [
+          60,
+          69,
+          93,
+          50,
+          36
+        ],
+        "us": 740.384,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            58
+          ]
+        }
+      },
+      "financebench_id_01163": {
+        "group_id": "Nike",
+        "doc": "NIKE_2023_10K",
+        "gold": [
+          61
+        ],
+        "pages": [
+          61,
+          68,
+          92,
+          47,
+          13
+        ],
+        "us": 435.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00080": {
+        "group_id": "Paypal",
+        "doc": "PAYPAL_2022_10K",
+        "gold": [
+          60
+        ],
+        "pages": [
+          73,
+          69,
+          54,
+          76,
+          72
+        ],
+        "us": 742.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            60
+          ]
+        }
+      },
+      "financebench_id_00601": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          0,
+          3,
+          5
+        ],
+        "us": 71.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00603": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          2
+        ],
+        "pages": [
+          7,
+          6,
+          2,
+          3,
+          1
+        ],
+        "us": 83.77,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_00605": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          2
+        ],
+        "pages": [
+          3,
+          7,
+          8,
+          4,
+          2
+        ],
+        "us": 84.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00606": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          0,
+          1,
+          3,
+          7,
+          2
+        ],
+        "us": 82.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00746": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023_10K",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          26,
+          72,
+          49,
+          79
+        ],
+        "us": 427.461,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00521": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023_10K",
+        "gold": [
+          56
+        ],
+        "pages": [
+          6,
+          41,
+          10,
+          56,
+          67
+        ],
+        "us": 271.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_00859": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2021_10K",
+        "gold": [
+          84
+        ],
+        "pages": [
+          84,
+          45,
+          62,
+          86,
+          85
+        ],
+        "us": 618.461,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_02024": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2021_10K",
+        "gold": [
+          62,
+          93
+        ],
+        "pages": [
+          39,
+          16,
+          11,
+          14,
+          34
+        ],
+        "us": 437.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            62,
+            93
+          ]
+        }
+      },
+      "financebench_id_00216": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          65,
+          61,
+          45,
+          82,
+          40
+        ],
+        "us": 841.846,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00215": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          22,
+          55
+        ],
+        "pages": [
+          20,
+          11,
+          22,
+          83,
+          37
+        ],
+        "us": 352.0,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00566": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          76
+        ],
+        "pages": [
+          34,
+          67,
+          74,
+          86,
+          65
+        ],
+        "us": 493.616,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            76
+          ]
+        }
+      }
+    },
+    "focus": {
+      "financebench_id_03029": {
+        "group_id": "3M",
+        "doc": "3M_2018_10K",
+        "gold": [
+          59
+        ],
+        "pages": [
+          59,
+          48,
+          45,
+          38,
+          46
+        ],
+        "us": 249.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04672": {
+        "group_id": "3M",
+        "doc": "3M_2018_10K",
+        "gold": [
+          57
+        ],
+        "pages": [
+          80,
+          57,
+          61,
+          38,
+          75
+        ],
+        "us": 300.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00499": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          47,
+          49,
+          51
+        ],
+        "pages": [
+          14,
+          60,
+          57,
+          61,
+          38
+        ],
+        "us": 622.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            47,
+            49,
+            51
+          ]
+        }
+      },
+      "financebench_id_01226": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          26
+        ],
+        "pages": [
+          24,
+          29,
+          47,
+          120,
+          32
+        ],
+        "us": 217.539,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            26
+          ]
+        }
+      },
+      "financebench_id_01865": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          24
+        ],
+        "pages": [
+          120,
+          29,
+          30,
+          24,
+          32
+        ],
+        "us": 415.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_00807": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          4
+        ],
+        "pages": [
+          4,
+          26,
+          70,
+          24,
+          23
+        ],
+        "us": 166.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00941": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          84,
+          18,
+          70,
+          69
+        ],
+        "us": 439.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01858": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          61
+        ],
+        "pages": [
+          5,
+          72,
+          71,
+          73,
+          69
+        ],
+        "us": 141.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            61
+          ]
+        }
+      },
+      "financebench_id_02987": {
+        "group_id": "Activision Blizzard",
+        "doc": "ACTIVISIONBLIZZARD_2019_10K",
+        "gold": [
+          68,
+          69
+        ],
+        "pages": [
+          68,
+          75,
+          85,
+          69,
+          79
+        ],
+        "us": 465.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 0.8772153153380493,
+          "missing": []
+        }
+      },
+      "financebench_id_07966": {
+        "group_id": "Activision Blizzard",
+        "doc": "ACTIVISIONBLIZZARD_2019_10K",
+        "gold": [
+          69,
+          72
+        ],
+        "pages": [
+          72,
+          50,
+          49,
+          48,
+          36
+        ],
+        "us": 421.231,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            69
+          ]
+        }
+      },
+      "financebench_id_05718": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2020_10K",
+        "gold": [
+          85
+        ],
+        "pages": [
+          85,
+          49,
+          66,
+          67,
+          105
+        ],
+        "us": 261.77,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04254": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2021_10K",
+        "gold": [
+          85,
+          87
+        ],
+        "pages": [
+          87,
+          54,
+          94,
+          69,
+          85
+        ],
+        "us": 366.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 0.8503449055347546,
+          "missing": []
+        }
+      },
+      "financebench_id_00070": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2022_10K",
+        "gold": [
+          80,
+          81
+        ],
+        "pages": [
+          87,
+          130,
+          81,
+          131,
+          99
+        ],
+        "us": 342.077,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "missing": [
+            80
+          ]
+        }
+      },
+      "financebench_id_02608": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2017_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          55,
+          81,
+          80,
+          58,
+          54
+        ],
+        "us": 247.462,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04417": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2019_10K",
+        "gold": [
+          51
+        ],
+        "pages": [
+          51,
+          59,
+          58,
+          63,
+          79
+        ],
+        "us": 192.693,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00685": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          39
+        ],
+        "pages": [
+          24,
+          26,
+          39,
+          25,
+          48
+        ],
+        "us": 161.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_01077": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          50
+        ],
+        "pages": [
+          23,
+          43,
+          28,
+          47,
+          49
+        ],
+        "us": 207.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            50
+          ]
+        }
+      },
+      "financebench_id_01275": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          41
+        ],
+        "pages": [
+          41,
+          28,
+          17,
+          29,
+          54
+        ],
+        "us": 157.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00288": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          19
+        ],
+        "pages": [
+          20,
+          7,
+          19,
+          23,
+          21
+        ],
+        "us": 122.231,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_00460": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          16
+        ],
+        "pages": [
+          16,
+          14,
+          13,
+          18,
+          22
+        ],
+        "us": 132.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01902": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          17
+        ],
+        "pages": [
+          16,
+          12,
+          18,
+          14,
+          17
+        ],
+        "us": 141.153,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_04209": {
+        "group_id": "Costco",
+        "doc": "COSTCO_2021_10K",
+        "gold": [
+          37
+        ],
+        "pages": [
+          37,
+          52,
+          50,
+          46,
+          45
+        ],
+        "us": 124.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00822": {
+        "group_id": "Foot Locker",
+        "doc": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "us": 70.462,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00839": {
+        "group_id": "Foot Locker",
+        "doc": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+        "gold": [
+          1
+        ],
+        "pages": [
+          29,
+          28,
+          4,
+          7,
+          30
+        ],
+        "us": 135.308,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            1
+          ]
+        }
+      },
+      "financebench_id_04103": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2019_10K",
+        "gold": [
+          52,
+          54
+        ],
+        "pages": [
+          54,
+          106,
+          28,
+          60,
+          57
+        ],
+        "us": 643.923,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            52
+          ]
+        }
+      },
+      "financebench_id_03471": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2020_10K",
+        "gold": [
+          49
+        ],
+        "pages": [
+          49,
+          54,
+          68,
+          62,
+          65
+        ],
+        "us": 273.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04854": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2020_10K",
+        "gold": [
+          51
+        ],
+        "pages": [
+          51,
+          27,
+          113,
+          36,
+          56
+        ],
+        "us": 256.308,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_10136": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2022_10K",
+        "gold": [
+          44,
+          48
+        ],
+        "pages": [
+          48,
+          26,
+          25,
+          68,
+          47
+        ],
+        "us": 351.077,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            44
+          ]
+        }
+      },
+      "financebench_id_00651": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          11,
+          4,
+          5,
+          3
+        ],
+        "us": 78.076,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01484": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          6,
+          0,
+          2,
+          19,
+          13
+        ],
+        "us": 90.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            1
+          ]
+        }
+      },
+      "financebench_id_00956": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          27
+        ],
+        "pages": [
+          0,
+          113,
+          12,
+          34,
+          27
+        ],
+        "us": 367.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00669": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          33
+        ],
+        "pages": [
+          52,
+          39,
+          46,
+          43,
+          58
+        ],
+        "us": 153.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            33
+          ]
+        }
+      },
+      "financebench_id_00711": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          45,
+          46
+        ],
+        "pages": [
+          45,
+          49,
+          53,
+          37,
+          57
+        ],
+        "us": 142.77,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            46
+          ]
+        }
+      },
+      "financebench_id_01487": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+        "gold": [
+          9
+        ],
+        "pages": [
+          0,
+          9,
+          10,
+          5,
+          11
+        ],
+        "us": 115.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_01488": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          7,
+          22,
+          21,
+          19,
+          23
+        ],
+        "us": 81.846,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            3
+          ]
+        }
+      },
+      "financebench_id_01490": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          7,
+          22,
+          21,
+          19,
+          23
+        ],
+        "us": 96.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            3
+          ]
+        }
+      },
+      "financebench_id_01491": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          7,
+          22,
+          21,
+          19,
+          23
+        ],
+        "us": 102.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            3
+          ]
+        }
+      },
+      "financebench_id_04171": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2018_10K",
+        "gold": [
+          56
+        ],
+        "pages": [
+          173,
+          56,
+          93,
+          62,
+          171
+        ],
+        "us": 212.616,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_03849": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2020_10K",
+        "gold": [
+          64,
+          66
+        ],
+        "pages": [
+          66,
+          72,
+          91,
+          50,
+          48
+        ],
+        "us": 390.539,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            64
+          ]
+        }
+      },
+      "financebench_id_00382": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          12
+        ],
+        "pages": [
+          1,
+          5,
+          3,
+          14,
+          12
+        ],
+        "us": 73.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_01911": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          13
+        ],
+        "pages": [
+          0,
+          6,
+          8,
+          5,
+          9
+        ],
+        "us": 107.154,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            13
+          ]
+        }
+      },
+      "financebench_id_01912": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          2,
+          3
+        ],
+        "pages": [
+          5,
+          6,
+          8,
+          7,
+          12
+        ],
+        "us": 69.308,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            2,
+            3
+          ]
+        }
+      },
+      "financebench_id_01254": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022_10K",
+        "gold": [
+          31
+        ],
+        "pages": [
+          61,
+          45,
+          90,
+          46,
+          63
+        ],
+        "us": 240.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            31
+          ]
+        }
+      },
+      "financebench_id_00407": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2023Q2_10Q",
+        "gold": [
+          10
+        ],
+        "pages": [
+          9,
+          10,
+          37,
+          5,
+          35
+        ],
+        "us": 217.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_04458": {
+        "group_id": "Netflix",
+        "doc": "NETFLIX_2015_10K",
+        "gold": [
+          39,
+          41
+        ],
+        "pages": [
+          41,
+          26,
+          16,
+          46,
+          25
+        ],
+        "us": 255.384,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            39
+          ]
+        }
+      },
+      "financebench_id_03282": {
+        "group_id": "Netflix",
+        "doc": "NETFLIX_2017_10K",
+        "gold": [
+          44
+        ],
+        "pages": [
+          44,
+          30,
+          53,
+          47,
+          18
+        ],
+        "us": 144.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04302": {
+        "group_id": "Nike",
+        "doc": "NIKE_2018_10K",
+        "gold": [
+          45
+        ],
+        "pages": [
+          49,
+          35,
+          55,
+          47,
+          19
+        ],
+        "us": 264.846,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            45
+          ]
+        }
+      },
+      "financebench_id_03531": {
+        "group_id": "Nike",
+        "doc": "NIKE_2019_10K",
+        "gold": [
+          53
+        ],
+        "pages": [
+          53,
+          63,
+          67,
+          61,
+          71
+        ],
+        "us": 165.616,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04080": {
+        "group_id": "Nike",
+        "doc": "NIKE_2021_10K",
+        "gold": [
+          58,
+          60
+        ],
+        "pages": [
+          60,
+          93,
+          62,
+          68,
+          45
+        ],
+        "us": 319.308,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            58
+          ]
+        }
+      },
+      "financebench_id_01163": {
+        "group_id": "Nike",
+        "doc": "NIKE_2023_10K",
+        "gold": [
+          61
+        ],
+        "pages": [
+          61,
+          92,
+          68,
+          47,
+          13
+        ],
+        "us": 186.77,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00080": {
+        "group_id": "Paypal",
+        "doc": "PAYPAL_2022_10K",
+        "gold": [
+          60
+        ],
+        "pages": [
+          60,
+          98,
+          67,
+          76,
+          71
+        ],
+        "us": 259.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00601": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          0,
+          3,
+          5
+        ],
+        "us": 70.462,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00603": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          2
+        ],
+        "pages": [
+          6,
+          7,
+          3,
+          2
+        ],
+        "us": 51.308,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_00605": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          2
+        ],
+        "pages": [
+          3,
+          7,
+          8,
+          4,
+          2
+        ],
+        "us": 83.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00606": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          0,
+          1,
+          3,
+          7,
+          2
+        ],
+        "us": 82.385,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00746": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023_10K",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          26,
+          72,
+          49,
+          79
+        ],
+        "us": 441.847,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00521": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023_10K",
+        "gold": [
+          56
+        ],
+        "pages": [
+          6,
+          41,
+          10,
+          56,
+          67
+        ],
+        "us": 273.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_00859": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2021_10K",
+        "gold": [
+          84
+        ],
+        "pages": [
+          84,
+          45,
+          62,
+          86,
+          85
+        ],
+        "us": 633.769,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_02024": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2021_10K",
+        "gold": [
+          62,
+          93
+        ],
+        "pages": [
+          39,
+          16,
+          11,
+          14,
+          34
+        ],
+        "us": 420.616,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            62,
+            93
+          ]
+        }
+      },
+      "financebench_id_00216": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          61,
+          55,
+          78,
+          67,
+          80
+        ],
+        "us": 253.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00215": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          22,
+          55
+        ],
+        "pages": [
+          20,
+          11,
+          22,
+          83,
+          37
+        ],
+        "us": 342.769,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00566": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          76
+        ],
+        "pages": [
+          55,
+          65,
+          61,
+          86,
+          80
+        ],
+        "us": 173.77,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            76
+          ]
+        }
+      }
+    },
+    "strip": {
+      "financebench_id_03029": {
+        "group_id": "3M",
+        "doc": "3M_2018_10K",
+        "gold": [
+          59
+        ],
+        "pages": [
+          87,
+          108,
+          9,
+          38,
+          49
+        ],
+        "us": 428.385,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            59
+          ]
+        }
+      },
+      "financebench_id_04672": {
+        "group_id": "3M",
+        "doc": "3M_2018_10K",
+        "gold": [
+          57
+        ],
+        "pages": [
+          98,
+          86,
+          93,
+          105,
+          63
+        ],
+        "us": 761.308,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            57
+          ]
+        }
+      },
+      "financebench_id_00499": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          47,
+          49,
+          51
+        ],
+        "pages": [
+          14,
+          60,
+          57,
+          61,
+          38
+        ],
+        "us": 650.154,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            47,
+            49,
+            51
+          ]
+        }
+      },
+      "financebench_id_01226": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          26
+        ],
+        "pages": [
+          23,
+          26,
+          19,
+          52,
+          18
+        ],
+        "us": 587.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_01865": {
+        "group_id": "3M",
+        "doc": "3M_2022_10K",
+        "gold": [
+          24
+        ],
+        "pages": [
+          31,
+          30,
+          32,
+          9,
+          29
+        ],
+        "us": 951.307,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            24
+          ]
+        }
+      },
+      "financebench_id_00807": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          4
+        ],
+        "pages": [
+          69,
+          75,
+          88,
+          87,
+          18
+        ],
+        "us": 313.616,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            4
+          ]
+        }
+      },
+      "financebench_id_00941": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          84,
+          18,
+          70,
+          69
+        ],
+        "us": 405.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01858": {
+        "group_id": "3M",
+        "doc": "3M_2023Q2_10Q",
+        "gold": [
+          61
+        ],
+        "pages": [
+          72,
+          61,
+          69,
+          18,
+          40
+        ],
+        "us": 176.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_02987": {
+        "group_id": "Activision Blizzard",
+        "doc": "ACTIVISIONBLIZZARD_2019_10K",
+        "gold": [
+          68,
+          69
+        ],
+        "pages": [
+          79,
+          77,
+          173,
+          78,
+          115
+        ],
+        "us": 579.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            68,
+            69
+          ]
+        }
+      },
+      "financebench_id_07966": {
+        "group_id": "Activision Blizzard",
+        "doc": "ACTIVISIONBLIZZARD_2019_10K",
+        "gold": [
+          69,
+          72
+        ],
+        "pages": [
+          94,
+          123,
+          3,
+          102,
+          34
+        ],
+        "us": 795.384,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            69,
+            72
+          ]
+        }
+      },
+      "financebench_id_05718": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2020_10K",
+        "gold": [
+          85
+        ],
+        "pages": [
+          105,
+          122,
+          38,
+          64,
+          139
+        ],
+        "us": 364.615,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            85
+          ]
+        }
+      },
+      "financebench_id_04254": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2021_10K",
+        "gold": [
+          85,
+          87
+        ],
+        "pages": [
+          68,
+          89,
+          87,
+          85,
+          66
+        ],
+        "us": 786.77,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5706417189553201,
+          "missing": []
+        }
+      },
+      "financebench_id_00070": {
+        "group_id": "American Water Works",
+        "doc": "AMERICANWATERWORKS_2022_10K",
+        "gold": [
+          80,
+          81
+        ],
+        "pages": [
+          17,
+          15,
+          138,
+          86,
+          141
+        ],
+        "us": 641.615,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            80,
+            81
+          ]
+        }
+      },
+      "financebench_id_02608": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2017_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          35,
+          73,
+          80,
+          95,
+          90
+        ],
+        "us": 503.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_04417": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2019_10K",
+        "gold": [
+          51
+        ],
+        "pages": [
+          74,
+          28,
+          66,
+          31,
+          34
+        ],
+        "us": 345.538,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            51
+          ]
+        }
+      },
+      "financebench_id_00685": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          39
+        ],
+        "pages": [
+          6,
+          22,
+          23,
+          26,
+          25
+        ],
+        "us": 269.846,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            39
+          ]
+        }
+      },
+      "financebench_id_01077": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          50
+        ],
+        "pages": [
+          23,
+          43,
+          28,
+          47,
+          49
+        ],
+        "us": 211.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            50
+          ]
+        }
+      },
+      "financebench_id_01275": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2023_10K",
+        "gold": [
+          41
+        ],
+        "pages": [
+          28,
+          41,
+          5,
+          22,
+          31
+        ],
+        "us": 310.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00288": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          19
+        ],
+        "pages": [
+          20,
+          7,
+          19,
+          23,
+          21
+        ],
+        "us": 123.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_00460": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          16
+        ],
+        "pages": [
+          16,
+          14,
+          13,
+          18,
+          22
+        ],
+        "us": 134.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01902": {
+        "group_id": "Best Buy",
+        "doc": "BESTBUY_2024Q2_10Q",
+        "gold": [
+          17
+        ],
+        "pages": [
+          16,
+          12,
+          18,
+          14,
+          17
+        ],
+        "us": 143.308,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_04209": {
+        "group_id": "Costco",
+        "doc": "COSTCO_2021_10K",
+        "gold": [
+          37
+        ],
+        "pages": [
+          29,
+          50,
+          44,
+          4,
+          46
+        ],
+        "us": 258.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            37
+          ]
+        }
+      },
+      "financebench_id_00822": {
+        "group_id": "Foot Locker",
+        "doc": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "us": 71.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00839": {
+        "group_id": "Foot Locker",
+        "doc": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+        "gold": [
+          1
+        ],
+        "pages": [
+          29,
+          28,
+          4,
+          7,
+          30
+        ],
+        "us": 149.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            1
+          ]
+        }
+      },
+      "financebench_id_04103": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2019_10K",
+        "gold": [
+          52,
+          54
+        ],
+        "pages": [
+          18,
+          118,
+          19,
+          40,
+          12
+        ],
+        "us": 634.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            52,
+            54
+          ]
+        }
+      },
+      "financebench_id_03471": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2020_10K",
+        "gold": [
+          49
+        ],
+        "pages": [
+          12,
+          124,
+          123,
+          6,
+          97
+        ],
+        "us": 597.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            49
+          ]
+        }
+      },
+      "financebench_id_04854": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2020_10K",
+        "gold": [
+          51
+        ],
+        "pages": [
+          36,
+          16,
+          31,
+          51,
+          94
+        ],
+        "us": 493.769,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_10136": {
+        "group_id": "General Mills",
+        "doc": "GENERALMILLS_2022_10K",
+        "gold": [
+          44,
+          48
+        ],
+        "pages": [
+          17,
+          27,
+          34,
+          70,
+          51
+        ],
+        "us": 761.846,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            44,
+            48
+          ]
+        }
+      },
+      "financebench_id_00651": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          11,
+          4,
+          5,
+          3
+        ],
+        "us": 80.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01484": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          6,
+          0,
+          2,
+          19,
+          13
+        ],
+        "us": 92.538,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            1
+          ]
+        }
+      },
+      "financebench_id_00956": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          27
+        ],
+        "pages": [
+          0,
+          113,
+          12,
+          34,
+          27
+        ],
+        "us": 367.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00669": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          33
+        ],
+        "pages": [
+          58,
+          63,
+          12,
+          86,
+          34
+        ],
+        "us": 296.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            33
+          ]
+        }
+      },
+      "financebench_id_00711": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2022_10K",
+        "gold": [
+          45,
+          46
+        ],
+        "pages": [
+          35,
+          43,
+          13,
+          11,
+          9
+        ],
+        "us": 282.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            45,
+            46
+          ]
+        }
+      },
+      "financebench_id_01487": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+        "gold": [
+          9
+        ],
+        "pages": [
+          0,
+          9,
+          10,
+          5,
+          11
+        ],
+        "us": 116.539,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_01488": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          5,
+          7,
+          0,
+          11
+        ],
+        "us": 114.538,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01490": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          7,
+          5,
+          0,
+          16
+        ],
+        "us": 153.231,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01491": {
+        "group_id": "Johnson & Johnson",
+        "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          5,
+          7,
+          1,
+          16
+        ],
+        "us": 151.308,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_04171": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2018_10K",
+        "gold": [
+          56
+        ],
+        "pages": [
+          47,
+          114,
+          48,
+          178,
+          175
+        ],
+        "us": 570.77,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            56
+          ]
+        }
+      },
+      "financebench_id_03849": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2020_10K",
+        "gold": [
+          64,
+          66
+        ],
+        "pages": [
+          40,
+          44,
+          75,
+          9,
+          45
+        ],
+        "us": 573.538,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            64,
+            66
+          ]
+        }
+      },
+      "financebench_id_00382": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          12
+        ],
+        "pages": [
+          1,
+          5,
+          3,
+          14,
+          12
+        ],
+        "us": 75.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_01911": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          13
+        ],
+        "pages": [
+          0,
+          6,
+          8,
+          5,
+          9
+        ],
+        "us": 110.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            13
+          ]
+        }
+      },
+      "financebench_id_01912": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022Q4_EARNINGS",
+        "gold": [
+          2,
+          3
+        ],
+        "pages": [
+          5,
+          6,
+          8,
+          7,
+          12
+        ],
+        "us": 71.153,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            2,
+            3
+          ]
+        }
+      },
+      "financebench_id_01254": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2022_10K",
+        "gold": [
+          31
+        ],
+        "pages": [
+          63,
+          31,
+          47,
+          61,
+          46
+        ],
+        "us": 421.616,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00407": {
+        "group_id": "MGM Resorts",
+        "doc": "MGMRESORTS_2023Q2_10Q",
+        "gold": [
+          10
+        ],
+        "pages": [
+          9,
+          10,
+          37,
+          5,
+          35
+        ],
+        "us": 219.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_04458": {
+        "group_id": "Netflix",
+        "doc": "NETFLIX_2015_10K",
+        "gold": [
+          39,
+          41
+        ],
+        "pages": [
+          2,
+          26,
+          38,
+          29,
+          8
+        ],
+        "us": 439.385,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            39,
+            41
+          ]
+        }
+      },
+      "financebench_id_03282": {
+        "group_id": "Netflix",
+        "doc": "NETFLIX_2017_10K",
+        "gold": [
+          44
+        ],
+        "pages": [
+          53,
+          57,
+          44,
+          49,
+          52
+        ],
+        "us": 223.308,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_04302": {
+        "group_id": "Nike",
+        "doc": "NIKE_2018_10K",
+        "gold": [
+          45
+        ],
+        "pages": [
+          15,
+          39,
+          74,
+          37,
+          0
+        ],
+        "us": 679.615,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            45
+          ]
+        }
+      },
+      "financebench_id_03531": {
+        "group_id": "Nike",
+        "doc": "NIKE_2019_10K",
+        "gold": [
+          53
+        ],
+        "pages": [
+          63,
+          76,
+          64,
+          71,
+          25
+        ],
+        "us": 364.615,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            53
+          ]
+        }
+      },
+      "financebench_id_04080": {
+        "group_id": "Nike",
+        "doc": "NIKE_2021_10K",
+        "gold": [
+          58,
+          60
+        ],
+        "pages": [
+          69,
+          83,
+          22,
+          44,
+          29
+        ],
+        "us": 429.23,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            58,
+            60
+          ]
+        }
+      },
+      "financebench_id_01163": {
+        "group_id": "Nike",
+        "doc": "NIKE_2023_10K",
+        "gold": [
+          61
+        ],
+        "pages": [
+          61,
+          68,
+          13,
+          19,
+          47
+        ],
+        "us": 378.769,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00080": {
+        "group_id": "Paypal",
+        "doc": "PAYPAL_2022_10K",
+        "gold": [
+          60
+        ],
+        "pages": [
+          69,
+          49,
+          7,
+          106,
+          112
+        ],
+        "us": 289.308,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            60
+          ]
+        }
+      },
+      "financebench_id_00601": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          0,
+          3,
+          5
+        ],
+        "us": 72.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00603": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          2
+        ],
+        "pages": [
+          2,
+          7,
+          6,
+          3,
+          1
+        ],
+        "us": 84.077,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00605": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          2
+        ],
+        "pages": [
+          3,
+          7,
+          8,
+          4,
+          2
+        ],
+        "us": 86.77,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00606": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+        "gold": [
+          1
+        ],
+        "pages": [
+          0,
+          1,
+          3,
+          7,
+          2
+        ],
+        "us": 83.924,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_00746": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023_10K",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          26,
+          72,
+          49,
+          79
+        ],
+        "us": 433.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00521": {
+        "group_id": "Ulta Beauty",
+        "doc": "ULTABEAUTY_2023_10K",
+        "gold": [
+          56
+        ],
+        "pages": [
+          6,
+          41,
+          10,
+          56,
+          67
+        ],
+        "us": 277.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_00859": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2021_10K",
+        "gold": [
+          84
+        ],
+        "pages": [
+          84,
+          45,
+          62,
+          86,
+          85
+        ],
+        "us": 620.0,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_02024": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2021_10K",
+        "gold": [
+          62,
+          93
+        ],
+        "pages": [
+          39,
+          16,
+          11,
+          14,
+          34
+        ],
+        "us": 408.616,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            62,
+            93
+          ]
+        }
+      },
+      "financebench_id_00216": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          116,
+          117,
+          45,
+          41,
+          86
+        ],
+        "us": 407.308,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00215": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          22,
+          55
+        ],
+        "pages": [
+          20,
+          11,
+          22,
+          83,
+          37
+        ],
+        "us": 355.616,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00566": {
+        "group_id": "Verizon",
+        "doc": "VERIZON_2022_10K",
+        "gold": [
+          76
+        ],
+        "pages": [
+          34,
+          67,
+          81,
+          74,
+          40
+        ],
+        "us": 435.385,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            76
+          ]
+        }
+      }
+    }
+  }
+}
