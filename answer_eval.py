@@ -162,6 +162,16 @@ def evaluate(case, pages, windows, completions):
     if not reused:
         completions[context] = generate(case["question"], context)
     answer, raw, gen_ms, timings = completions[context]
+    scores = score_response(case, excerpts, answer)
+    return dict(candidate_units=pages, excerpt_ids={x["id"]: x["page"] for x in excerpts},
+                evidence_tokens=token_count, raw=raw, **scores,
+                candidate_gold=sorted(coverage(case, [{"page": p, "text": case["units"][p]} for p in pages])),
+                packed_gold=sorted(coverage(case, excerpts)), pack_ms=pack_ms,
+                generation_ms=gen_ms, reused_identical_prompt=reused, timings=timings)
+
+
+def score_response(case, excerpts, answer):
+    """Use the same answer and citation checks across packers and checkpoints."""
     s = answer.get("a", "").strip()
     cites = answer.get("c", [])
     by_id = {x["id"]: x for x in excerpts}
@@ -172,14 +182,9 @@ def evaluate(case, pages, windows, completions):
     # Also reject extra citations with no annotated support.
     grounded = valid_cites and cited == target and all(coverage(case, [x]) for x in source)
     correct = numeric_correct(s, case["answer"])
-    return dict(candidate_units=pages, excerpt_ids={x["id"]: x["page"] for x in excerpts},
-                evidence_tokens=token_count, raw=raw, answer=s, citations=cites,
-                abstained=s == "MISSING_EVIDENCE", invalid=not answer,
-                numeric_correct=correct, valid_cites=valid_cites, cited_gold=sorted(cited),
-                supported=grounded, outcome=int(correct and grounded),
-                candidate_gold=sorted(coverage(case, [{"page": p, "text": case["units"][p]} for p in pages])),
-                packed_gold=sorted(coverage(case, excerpts)), pack_ms=pack_ms,
-                generation_ms=gen_ms, reused_identical_prompt=reused, timings=timings)
+    return dict(answer=s, citations=cites, abstained=s == "MISSING_EVIDENCE",
+                invalid=not answer, numeric_correct=correct, valid_cites=valid_cites,
+                cited_gold=sorted(cited), supported=grounded, outcome=int(correct and grounded))
 
 
 def run(name):
