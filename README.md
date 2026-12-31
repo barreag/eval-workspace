@@ -97,3 +97,13 @@ for the separate FinQA evidence-unit and FinanceBench page experiments.
 
 See the [paired protocol and router parity notes](ANSWER_EVAL.md) and the
 [top-five versus top-15 results](ANSWER_RESULTS.md).
+
+## End-to-end flagship case study
+
+See [CASE_STUDY.md](CASE_STUDY.md) for the three-way failure isolation
+(`gold` / `retrieved` / `packed`), `Qwen2.5-0.5B` vs. `Qwen3-4B` vs.
+`OpenAI gpt-oss-120b` (Groq free tier) comparison, and eight-issuer held-out
+FinRank packer validation. Protocol and packet details:
+[CASE_STUDY_PROTOCOL.md](CASE_STUDY_PROTOCOL.md),
+[ANSWER_V2.md](ANSWER_V2.md), and
+[ANSWER_V2_RESULTS.md](ANSWER_V2_RESULTS.md).

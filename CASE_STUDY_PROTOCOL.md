@@ -84,6 +84,9 @@ python case_study_eval.py diagnostic --provider openai
 python case_study_eval.py heldout --provider openai
 python case_study_eval.py diagnostic --provider groq
 python case_study_eval.py heldout --provider groq
+python answer_v2_hosted.py dev --provider groq
+python answer_v2_hosted.py fresh --provider groq
+python case_study_report.py > CASE_STUDY.md
 ```
 
 Each provider can resume the unscored conditions without repeating completed

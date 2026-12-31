@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
+import tempfile
 from pathlib import Path
 from time import perf_counter, sleep
 from urllib.error import HTTPError
@@ -28,27 +30,62 @@ SYSTEM = (
 RATES = {"openai": (0.75, 0.075, 4.50), "groq": (0.33, 0.17, 0.71)}
 
 
-def request(url, payload=None, key=None, retry=False):
-    headers = {"Content-Type": "application/json"}
-    if key:
-        headers["Authorization"] = f"Bearer {key}"
-    body = None if payload is None else json.dumps(payload).encode()
+def hosted_request(url, payload, key, retry):
+    """Pass the bearer header on stdin so it stays out of arguments and logs."""
     attempts = 5 if retry else 1
-    for i in range(attempts):
-        try:
-            timeout = 900 if url.startswith("http://127.0.0.1:") else 300
-            with urlopen(Request(url, body, headers), timeout=timeout) as response:
-                return json.load(response)
-        except HTTPError as exc:
-            if exc.code in {429, 502, 503} and i+1 < attempts:
-                wait = exc.headers.get("Retry-After", str(15*(i+1)))
-                try:
-                    delay = float(wait)
-                except ValueError:
-                    delay = 30
-                sleep(min(90, max(1, delay)))
+    with tempfile.NamedTemporaryFile() as body, tempfile.NamedTemporaryFile() as headers:
+        body.write(json.dumps(payload).encode())
+        body.flush()
+        for i in range(attempts):
+            headers.seek(0)
+            headers.truncate()
+            process = subprocess.run(
+                ["curl", "--silent", "--show-error", "--max-time", "300",
+                 "--dump-header", headers.name,
+                 "--header", "@-", "--data-binary", "@" + body.name,
+                 "--write-out", "\n%{http_code}", url],
+                input=f"Authorization: Bearer {key}\nContent-Type: application/json\n".encode(),
+                capture_output=True,
+            )
+            if process.returncode:
+                raise RuntimeError(f"Hosted benchmark transport failed (curl {process.returncode})")
+            raw, _, status = process.stdout.rpartition(b"\n")
+            status = int(status)
+            if status == 200:
+                return json.loads(raw)
+            if status in {429, 502, 503} and i+1 < attempts:
+                delay = 20 * (i + 1)
+                headers.seek(0)
+                for line in headers.read().decode("latin1", errors="ignore").splitlines():
+                    if line.lower().startswith("retry-after:"):
+                        try:
+                            delay = min(120, max(1, float(line.split(":", 1)[1].strip())))
+                        except ValueError:
+                            pass
+                        break
+                sleep(delay)
                 continue
-            raise RuntimeError(f"Benchmark endpoint returned HTTP {exc.code}") from None
+            error_type = ""
+            try:
+                error = json.loads(raw).get("error", {})
+                code = error.get("code") or error.get("type") or ""
+                if code in {"invalid_api_key", "rate_limit_exceeded", "invalid_request_error",
+                            "model_not_found", "json_validate_failed", "insufficient_quota"}:
+                    error_type = f" ({code})"
+            except ValueError:
+                pass
+            raise RuntimeError(f"Benchmark endpoint returned HTTP {status}{error_type}")
+
+
+def request(url, payload=None, key=None, retry=False):
+    if key:
+        return hosted_request(url, payload, key, retry)
+    body = None if payload is None else json.dumps(payload).encode()
+    try:
+        with urlopen(Request(url, body, {"Content-Type": "application/json"}), timeout=900) as response:
+            return json.load(response)
+    except HTTPError as exc:
+        raise RuntimeError(f"Local benchmark endpoint returned HTTP {exc.code}") from None
 
 
 def request_body(provider, question, context):

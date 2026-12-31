@@ -10,6 +10,7 @@ from answer_eval import BUDGET, SCHEMA, call, coverage, expected, score_response
 from excerpts import excerpt_candidates, pack_excerpts
 
 TOKENIZER = ROOT / "qwen3-tokenizer.json"
+TOKENIZER_SHA = "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
 CHECKPOINT_SHA = "e0ba675d86ab277c61701c6793659b2ae801d95e3be791464c321e6fbf613be2"
 SCHEMA_V2 = {
     **SCHEMA, "required": ["w", "a", "c"],
@@ -30,6 +31,8 @@ def packet_digest(context):
 def prepare():
     from tokenizers import Tokenizer
 
+    if hashlib.sha256(TOKENIZER.read_bytes()).hexdigest() != TOKENIZER_SHA:
+        raise ValueError("Unexpected Qwen3 tokenizer checksum")
     tokenizer = Tokenizer.from_file(str(TOKENIZER))
 
     def count(text):
