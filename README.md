@@ -35,3 +35,35 @@ Page offsets start at zero. All three evidence pages were present in extracted t
 
 Review precedes grader design and tuning per the [eval skill](https://github.com/barreag/design-ai-evals-skill).
 See the [experiment protocol](https://github.com/barreag/retrieval-lab/blob/main/PLAN.md).
+
+## Reproduce the completed climb
+
+[Results and company breakdown](RESULTS.md). The review above was accepted.
+After the original setup, switch the system to the evaluated revision. Archive the
+published results first in a disposable clone. These are replications on exposed
+cases. New experiments need a fresh blind sample.
+
+```sh
+git -C ../retrieval-lab checkout 7fcb037ff64ca87ac3bbbad92d025ce753b9914c
+mv results published
+./run.sh dev
+./run.sh selection
+./run.sh test
+python3 report.py
+```
+
+The pinned grader and contract are in commit ecc239c. Each stage writes a JSON
+record containing its policies, source revision, ranked offsets, missing evidence,
+per-case scores and timings. Join case IDs to the pinned questions to replay.
+The only variable was query policy. Expand appends finance terms, focus replaces
+matched questions with those same terms, and strip removes text after the first
+question mark followed by whitespace. No corpus statistics cross filings.
+
+Coverage was 100% by in-range labels. Annotations may omit relevant alternatives.
+Complete means every labeled page was retrieved. MRR and binary nDCG use cutoff
+five. Latencies summarize per-case medians of 11 warm local searches including
+rewriting, excluding parsing and indexing. No paid inference. Index bytes use
+pickle protocol 5. The skill validates the contract and computes paired company
+intervals with 10,000 draws and seed 42. Its diagnosis probes were inconclusive
+because model and prompt interventions were unavailable. Reviewed misses support
+testing the query layer without establishing a unique cause.

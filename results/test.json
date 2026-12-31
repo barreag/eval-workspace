@@ -1,0 +1,1332 @@
+{
+  "split": "test",
+  "revision": "7fcb037ff64ca87ac3bbbad92d025ce753b9914c",
+  "stats": {
+    "raw": {
+      "coverage": 1.0,
+      "p50": 575.384,
+      "p95": 3061.616,
+      "outcome": 0.36538461538461536,
+      "complete": 0.34615384615384615,
+      "rr": 0.2865384615384615,
+      "ndcg": 0.29586677173908876
+    },
+    "focus": {
+      "coverage": 1.0,
+      "p50": 311.962,
+      "p95": 1399.154,
+      "outcome": 0.6538461538461539,
+      "complete": 0.5384615384615384,
+      "rr": 0.6134615384615385,
+      "ndcg": 0.5774690416425647
+    }
+  },
+  "comparison": {
+    "delta": 0.28846153846153844,
+    "ci": [
+      0.10810810810810811,
+      0.8181818181818182
+    ],
+    "confidence": 0.95,
+    "n_cases": 26,
+    "n_groups": 5
+  },
+  "advance": "focus",
+  "builds": {
+    "AMD_2015_10K": {
+      "seconds": 0.08023746198159643,
+      "parse": 1.1832996919983998,
+      "bytes": 348997
+    },
+    "AMD_2022_10K": {
+      "seconds": 0.048142768995603547,
+      "parse": 0.8237396920158062,
+      "bytes": 219785
+    },
+    "BLOCK_2016_10K": {
+      "seconds": 0.04880130698438734,
+      "parse": 0.4436948460061103,
+      "bytes": 208890
+    },
+    "BLOCK_2020_10K": {
+      "seconds": 0.0628704620175995,
+      "parse": 1.6039412310055923,
+      "bytes": 278140
+    },
+    "COCACOLA_2017_10K": {
+      "seconds": 0.07513230800395831,
+      "parse": 1.4456747689982876,
+      "bytes": 326636
+    },
+    "COCACOLA_2021_10K": {
+      "seconds": 0.06753930801642127,
+      "parse": 1.0786640000005718,
+      "bytes": 314418
+    },
+    "COCACOLA_2022_10K": {
+      "seconds": 0.08901046199025586,
+      "parse": 0.965528076980263,
+      "bytes": 307428
+    },
+    "KRAFTHEINZ_2019_10K": {
+      "seconds": 0.1357627689721994,
+      "parse": 0.6799096150207333,
+      "bytes": 261781
+    },
+    "PEPSICO_2021_10K": {
+      "seconds": 0.12425322999479249,
+      "parse": 1.1085699230025057,
+      "bytes": 568523
+    },
+    "PEPSICO_2022_10K": {
+      "seconds": 0.14024669202626683,
+      "parse": 1.4061908470175695,
+      "bytes": 576577
+    },
+    "PEPSICO_2023Q1_EARNINGS": {
+      "seconds": 0.014003153017256409,
+      "parse": 0.06079846201464534,
+      "bytes": 30372
+    },
+    "PEPSICO_2023_8K_dated-2023-05-05": {
+      "seconds": 0.0015433850057888776,
+      "parse": 0.023666154011152685,
+      "bytes": 9406
+    },
+    "PEPSICO_2023_8K_dated-2023-05-30": {
+      "seconds": 0.04694369301432744,
+      "parse": 0.6650732309790328,
+      "bytes": 213393
+    }
+  },
+  "probes": [],
+  "runs": {
+    "raw": {
+      "financebench_id_03069": {
+        "group_id": "AMD",
+        "doc": "AMD_2015_10K",
+        "gold": [
+          55,
+          59
+        ],
+        "pages": [
+          191,
+          156,
+          2,
+          202,
+          62
+        ],
+        "us": 1837.769,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            55,
+            59
+          ]
+        }
+      },
+      "financebench_id_00222": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          0,
+          86,
+          117,
+          115,
+          66
+        ],
+        "us": 559.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00995": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          3
+        ],
+        "pages": [
+          6,
+          59,
+          68,
+          10,
+          9
+        ],
+        "us": 326.461,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            3
+          ]
+        }
+      },
+      "financebench_id_01198": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          42
+        ],
+        "pages": [
+          91,
+          15,
+          3,
+          101,
+          42
+        ],
+        "us": 257.77,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00917": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          42
+        ],
+        "pages": [
+          64,
+          45,
+          91,
+          27,
+          25
+        ],
+        "us": 552.0,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            42
+          ]
+        }
+      },
+      "financebench_id_01279": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          57
+        ],
+        "pages": [
+          50,
+          58,
+          51,
+          57,
+          36
+        ],
+        "us": 386.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_00563": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          47
+        ],
+        "pages": [
+          47,
+          42,
+          66,
+          8,
+          5
+        ],
+        "us": 377.308,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00757": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          11
+        ],
+        "pages": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "us": 156.077,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            11
+          ]
+        }
+      },
+      "financebench_id_04660": {
+        "group_id": "Block",
+        "doc": "BLOCK_2016_10K",
+        "gold": [
+          67
+        ],
+        "pages": [
+          79,
+          40,
+          60,
+          80,
+          82
+        ],
+        "us": 482.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            67
+          ]
+        }
+      },
+      "financebench_id_03838": {
+        "group_id": "Block",
+        "doc": "BLOCK_2020_10K",
+        "gold": [
+          85
+        ],
+        "pages": [
+          19,
+          57,
+          72,
+          34,
+          94
+        ],
+        "us": 889.154,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            85
+          ]
+        }
+      },
+      "financebench_id_07661": {
+        "group_id": "Block",
+        "doc": "BLOCK_2020_10K",
+        "gold": [
+          89
+        ],
+        "pages": [
+          52,
+          73,
+          137,
+          10,
+          133
+        ],
+        "us": 581.538,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            89
+          ]
+        }
+      },
+      "financebench_id_03473": {
+        "group_id": "Coca-Cola",
+        "doc": "COCACOLA_2017_10K",
+        "gold": [
+          73,
+          75
+        ],
+        "pages": [
+          168,
+          63,
+          166,
+          124,
+          42
+        ],
+        "us": 1142.462,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            73,
+            75
+          ]
+        }
+      },
+      "financebench_id_09724": {
+        "group_id": "Coca-Cola",
+        "doc": "COCACOLA_2021_10K",
+        "gold": [
+          61
+        ],
+        "pages": [
+          46,
+          48,
+          76,
+          41,
+          74
+        ],
+        "us": 630.769,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            61
+          ]
+        }
+      },
+      "financebench_id_06272": {
+        "group_id": "Coca-Cola",
+        "doc": "COCACOLA_2022_10K",
+        "gold": [
+          62,
+          65
+        ],
+        "pages": [
+          131,
+          55,
+          95,
+          66,
+          73
+        ],
+        "us": 1904.231,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            62,
+            65
+          ]
+        }
+      },
+      "financebench_id_10499": {
+        "group_id": "Kraft Heinz",
+        "doc": "KRAFTHEINZ_2019_10K",
+        "gold": [
+          49,
+          51
+        ],
+        "pages": [
+          54,
+          78,
+          37,
+          136,
+          65
+        ],
+        "us": 877.615,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            49,
+            51
+          ]
+        }
+      },
+      "financebench_id_04980": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2021_10K",
+        "gold": [
+          62
+        ],
+        "pages": [
+          53,
+          73,
+          52,
+          15,
+          56
+        ],
+        "us": 2777.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            62
+          ]
+        }
+      },
+      "financebench_id_01009": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          3,
+          4
+        ],
+        "pages": [
+          5,
+          99,
+          333,
+          140,
+          300
+        ],
+        "us": 2331.923,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            3,
+            4
+          ]
+        }
+      },
+      "financebench_id_00735": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          25
+        ],
+        "pages": [
+          118,
+          67,
+          117,
+          217,
+          176
+        ],
+        "us": 1092.692,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            25
+          ]
+        }
+      },
+      "financebench_id_01328": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          77
+        ],
+        "pages": [
+          48,
+          77,
+          54,
+          75,
+          56
+        ],
+        "us": 2471.385,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_03620": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          61,
+          63
+        ],
+        "pages": [
+          63,
+          46,
+          53,
+          76,
+          104
+        ],
+        "us": 4080.385,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            61
+          ]
+        }
+      },
+      "financebench_id_04481": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          61,
+          63
+        ],
+        "pages": [
+          53,
+          46,
+          99,
+          110,
+          39
+        ],
+        "us": 3061.616,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            61,
+            63
+          ]
+        }
+      },
+      "financebench_id_01474": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023Q1_EARNINGS",
+        "gold": [
+          0
+        ],
+        "pages": [
+          9,
+          0,
+          2,
+          8,
+          15
+        ],
+        "us": 42.846,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_01476": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023Q1_EARNINGS",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          9,
+          2,
+          8,
+          1
+        ],
+        "us": 64.847,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01482": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023_8K_dated-2023-05-05",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          2,
+          4,
+          0,
+          1
+        ],
+        "us": 43.461,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00705": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023_8K_dated-2023-05-30",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          80,
+          162,
+          84
+        ],
+        "us": 433.461,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00882": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023_8K_dated-2023-05-30",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          84,
+          162,
+          103,
+          159
+        ],
+        "us": 569.23,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      }
+    },
+    "focus": {
+      "financebench_id_03069": {
+        "group_id": "AMD",
+        "doc": "AMD_2015_10K",
+        "gold": [
+          55,
+          59
+        ],
+        "pages": [
+          59,
+          47,
+          48,
+          2,
+          38
+        ],
+        "us": 312.308,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            55
+          ]
+        }
+      },
+      "financebench_id_00222": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          55
+        ],
+        "pages": [
+          55,
+          63,
+          62,
+          74,
+          57
+        ],
+        "us": 226.231,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00995": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          3
+        ],
+        "pages": [
+          6,
+          59,
+          68,
+          10,
+          9
+        ],
+        "us": 413.77,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            3
+          ]
+        }
+      },
+      "financebench_id_01198": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          42
+        ],
+        "pages": [
+          91,
+          15,
+          3,
+          101,
+          42
+        ],
+        "us": 287.461,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "missing": []
+        }
+      },
+      "financebench_id_00917": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          42
+        ],
+        "pages": [
+          48,
+          47,
+          67,
+          53,
+          72
+        ],
+        "us": 195.385,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            42
+          ]
+        }
+      },
+      "financebench_id_01279": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          57
+        ],
+        "pages": [
+          57,
+          58,
+          50,
+          51,
+          3
+        ],
+        "us": 236.615,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00563": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          47
+        ],
+        "pages": [
+          47,
+          42,
+          67,
+          72,
+          66
+        ],
+        "us": 221.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00757": {
+        "group_id": "AMD",
+        "doc": "AMD_2022_10K",
+        "gold": [
+          11
+        ],
+        "pages": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "us": 207.692,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            11
+          ]
+        }
+      },
+      "financebench_id_04660": {
+        "group_id": "Block",
+        "doc": "BLOCK_2016_10K",
+        "gold": [
+          67
+        ],
+        "pages": [
+          67,
+          60,
+          79,
+          83,
+          80
+        ],
+        "us": 235.923,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_03838": {
+        "group_id": "Block",
+        "doc": "BLOCK_2020_10K",
+        "gold": [
+          85
+        ],
+        "pages": [
+          51,
+          73,
+          84,
+          85,
+          131
+        ],
+        "us": 360.308,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "missing": []
+        }
+      },
+      "financebench_id_07661": {
+        "group_id": "Block",
+        "doc": "BLOCK_2020_10K",
+        "gold": [
+          89
+        ],
+        "pages": [
+          89,
+          74,
+          73,
+          133,
+          137
+        ],
+        "us": 271.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_03473": {
+        "group_id": "Coca-Cola",
+        "doc": "COCACOLA_2017_10K",
+        "gold": [
+          73,
+          75
+        ],
+        "pages": [
+          95,
+          126,
+          75,
+          125,
+          36
+        ],
+        "us": 351.077,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "missing": [
+            73
+          ]
+        }
+      },
+      "financebench_id_09724": {
+        "group_id": "Coca-Cola",
+        "doc": "COCACOLA_2021_10K",
+        "gold": [
+          61
+        ],
+        "pages": [
+          63,
+          65,
+          61,
+          50,
+          84
+        ],
+        "us": 311.616,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "missing": []
+        }
+      },
+      "financebench_id_06272": {
+        "group_id": "Coca-Cola",
+        "doc": "COCACOLA_2022_10K",
+        "gold": [
+          62,
+          65
+        ],
+        "pages": [
+          65,
+          55,
+          53,
+          52,
+          66
+        ],
+        "us": 630.154,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            62
+          ]
+        }
+      },
+      "financebench_id_10499": {
+        "group_id": "Kraft Heinz",
+        "doc": "KRAFTHEINZ_2019_10K",
+        "gold": [
+          49,
+          51
+        ],
+        "pages": [
+          51,
+          113,
+          114,
+          104,
+          89
+        ],
+        "us": 563.077,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            49
+          ]
+        }
+      },
+      "financebench_id_04980": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2021_10K",
+        "gold": [
+          62
+        ],
+        "pages": [
+          62,
+          51,
+          52,
+          46,
+          63
+        ],
+        "us": 317.308,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01009": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          3,
+          4
+        ],
+        "pages": [
+          5,
+          99,
+          333,
+          140,
+          300
+        ],
+        "us": 2122.154,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            3,
+            4
+          ]
+        }
+      },
+      "financebench_id_00735": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          25
+        ],
+        "pages": [
+          118,
+          67,
+          117,
+          217,
+          176
+        ],
+        "us": 1399.154,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            25
+          ]
+        }
+      },
+      "financebench_id_01328": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          77
+        ],
+        "pages": [
+          65,
+          66,
+          30,
+          61,
+          53
+        ],
+        "us": 356.846,
+        "score": {
+          "outcome": 0.0,
+          "complete": 0,
+          "rr": 0,
+          "ndcg": 0.0,
+          "missing": [
+            77
+          ]
+        }
+      },
+      "financebench_id_03620": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          61,
+          63
+        ],
+        "pages": [
+          63,
+          53,
+          52,
+          65,
+          76
+        ],
+        "us": 594.154,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "missing": [
+            61
+          ]
+        }
+      },
+      "financebench_id_04481": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2022_10K",
+        "gold": [
+          61,
+          63
+        ],
+        "pages": [
+          52,
+          53,
+          63,
+          50,
+          64
+        ],
+        "us": 303.692,
+        "score": {
+          "outcome": 0.5,
+          "complete": 0,
+          "rr": 0.3333333333333333,
+          "ndcg": 0.3065735963827292,
+          "missing": [
+            61
+          ]
+        }
+      },
+      "financebench_id_01474": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023Q1_EARNINGS",
+        "gold": [
+          0
+        ],
+        "pages": [
+          9,
+          0,
+          2,
+          8,
+          15
+        ],
+        "us": 79.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "missing": []
+        }
+      },
+      "financebench_id_01476": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023Q1_EARNINGS",
+        "gold": [
+          0
+        ],
+        "pages": [
+          0,
+          9,
+          2,
+          8,
+          1
+        ],
+        "us": 126.462,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_01482": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023_8K_dated-2023-05-05",
+        "gold": [
+          3
+        ],
+        "pages": [
+          3,
+          2,
+          4,
+          0,
+          1
+        ],
+        "us": 119.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00705": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023_8K_dated-2023-05-30",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          2,
+          80,
+          162,
+          84
+        ],
+        "us": 468.692,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      },
+      "financebench_id_00882": {
+        "group_id": "PepsiCo",
+        "doc": "PEPSICO_2023_8K_dated-2023-05-30",
+        "gold": [
+          1
+        ],
+        "pages": [
+          1,
+          84,
+          162,
+          103,
+          159
+        ],
+        "us": 597.154,
+        "score": {
+          "outcome": 1.0,
+          "complete": 1,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "missing": []
+        }
+      }
+    }
+  }
+}
