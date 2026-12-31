@@ -41,6 +41,7 @@ export PYTHONPATH=../retrieval-lab:../eval-skill/scripts
 python prepare.py dev
 python inspect_dev.py
 python build_passages.py
+python check_passages.py
 mv results/chunks.jsonl data/original-chunks.jsonl
 python chunk_eval.py
 python chunk_report.py > CHUNK_RESULTS.md
@@ -55,3 +56,24 @@ logit. Latency includes query encoding, search and all preceding retrieval
 stages, excluding model and index loading. Single measurements per query are
 noisy. Prior timings were obtained during the earlier page replay under
 different CPU contention. Company-cluster intervals use 10,000 draws, seed 42.
+
+## Verdict
+
+[Measured results](CHUNK_RESULTS.md) support keeping all three new arms
+experimental. The audit reconstructed every nonblank page, and all 14,469
+passages fit the model. Of 4,081 original pages, 3,740 exceeded 256 tokens.
+Restoring that coverage raised dense-only recall but the company interval
+includes zero. Fusion lost 0.81 percentage points and complete retrieval fell
+from 44 to 43 of 62 questions.
+
+The reranker helped five questions and hurt thirteen. For 3M quick ratio
+(00807), it dropped the balance sheet from fifth and promoted the liquidity
+commentary to first. For 3M segment growth (01865), the cross-encoder also
+pushed the comparison page out of the five. It rescued the MGM dividends page
+(01254), moving it to first. These examples show how ranking changed, without
+isolating whether passage selection or model relevance caused each error.
+
+The reranker exceeded the latency guardrail and its paired recall interval was
+entirely negative. Retain the existing default. For a future diagnostic, examine
+whether the chosen passage contains the annotated evidence before changing
+cross-encoder models. Neither the selection nor blind split was reopened.

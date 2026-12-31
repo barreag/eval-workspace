@@ -72,3 +72,7 @@ testing the query layer without establishing a unique cause.
 
 See the [fixed transfer protocol](FUSION.md) and [results by company](FUSION_RESULTS.md)
 for the separate FinQA evidence-unit and FinanceBench page experiments.
+
+## Passage retrieval and cross-encoder reranking
+
+[Protocol and case review](CHUNKING.md) · [FinanceBench development results](CHUNK_RESULTS.md).

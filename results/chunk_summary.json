@@ -1,0 +1,181 @@
+{
+  "build": {
+    "pages": 4081,
+    "passages": 14469,
+    "seconds": 1499.7278823210218,
+    "bytes": 22226049
+  },
+  "metrics": {
+    "focus": {
+      "outcome": 0.6693548387096774,
+      "complete": 0.5967741935483871,
+      "rr": 0.5626344086021505,
+      "ndcg": 0.5525444707674768,
+      "p50": 0.46396200195886195,
+      "p95": 1.4538459945470095
+    },
+    "dense": {
+      "outcome": 0.49193548387096775,
+      "complete": 0.43548387096774194,
+      "rr": 0.32768817204301076,
+      "ndcg": 0.3590138229180851,
+      "p50": 18.485230990336277,
+      "p95": 39.62923100334592
+    },
+    "passages": {
+      "outcome": 0.532258064516129,
+      "complete": 0.5,
+      "rr": 0.3712365591397849,
+      "ndcg": 0.40649878308055887,
+      "p50": 17.920654005138204,
+      "p95": 52.29230798431672
+    },
+    "rrf": {
+      "outcome": 0.75,
+      "complete": 0.7096774193548387,
+      "rr": 0.5809139784946237,
+      "ndcg": 0.6017309018277562,
+      "p50": 19.361692990059964,
+      "p95": 40.340077015571296
+    },
+    "fusion": {
+      "outcome": 0.7419354838709677,
+      "complete": 0.6935483870967742,
+      "rr": 0.5564516129032258,
+      "ndcg": 0.5831890526185182,
+      "p50": 18.507115004467778,
+      "p95": 53.292614989914
+    },
+    "cross": {
+      "outcome": 0.6290322580645161,
+      "complete": 0.5806451612903226,
+      "rr": 0.45,
+      "ndcg": 0.48703819955937305,
+      "p50": 995.4935384885175,
+      "p95": 1709.5863840077072
+    }
+  },
+  "comparisons": {
+    "dense to passages": {
+      "delta": 0.04032258064516129,
+      "ci": [
+        -0.04348505434782603,
+        0.13636363636363635
+      ],
+      "confidence": 0.95,
+      "n_cases": 62,
+      "n_groups": 14,
+      "better": [
+        "financebench_id_02987",
+        "financebench_id_02608",
+        "financebench_id_00460",
+        "financebench_id_01484",
+        "financebench_id_04080",
+        "financebench_id_00080",
+        "financebench_id_00859"
+      ],
+      "worse": [
+        "financebench_id_04672",
+        "financebench_id_04854",
+        "financebench_id_00711",
+        "financebench_id_03849",
+        "financebench_id_00215"
+      ]
+    },
+    "rrf to fusion": {
+      "delta": -0.008064516129032258,
+      "ci": [
+        -0.12931832694763723,
+        0.08620689655172414
+      ],
+      "confidence": 0.95,
+      "n_cases": 62,
+      "n_groups": 14,
+      "better": [
+        "financebench_id_02608",
+        "financebench_id_01077",
+        "financebench_id_01484",
+        "financebench_id_01912",
+        "financebench_id_00859"
+      ],
+      "worse": [
+        "financebench_id_03029",
+        "financebench_id_01226",
+        "financebench_id_00941",
+        "financebench_id_00685",
+        "financebench_id_00521"
+      ]
+    },
+    "fusion to cross": {
+      "delta": -0.11290322580645161,
+      "ci": [
+        -0.18548387096774194,
+        -0.03571428571428571
+      ],
+      "confidence": 0.95,
+      "n_cases": 62,
+      "n_groups": 14,
+      "better": [
+        "financebench_id_01858",
+        "financebench_id_00288",
+        "financebench_id_01254",
+        "financebench_id_04080",
+        "financebench_id_00566"
+      ],
+      "worse": [
+        "financebench_id_04672",
+        "financebench_id_01865",
+        "financebench_id_00807",
+        "financebench_id_02987",
+        "financebench_id_07966",
+        "financebench_id_02608",
+        "financebench_id_01902",
+        "financebench_id_00956",
+        "financebench_id_00382",
+        "financebench_id_01912",
+        "financebench_id_00605",
+        "financebench_id_00606",
+        "financebench_id_00216"
+      ]
+    },
+    "rrf to cross": {
+      "delta": -0.12096774193548387,
+      "ci": [
+        -0.294127719580983,
+        0.030612244897959183
+      ],
+      "confidence": 0.95,
+      "n_cases": 62,
+      "n_groups": 14,
+      "better": [
+        "financebench_id_01858",
+        "financebench_id_01077",
+        "financebench_id_00288",
+        "financebench_id_01484",
+        "financebench_id_01254",
+        "financebench_id_04080",
+        "financebench_id_00859",
+        "financebench_id_00566"
+      ],
+      "worse": [
+        "financebench_id_03029",
+        "financebench_id_04672",
+        "financebench_id_01226",
+        "financebench_id_01865",
+        "financebench_id_00807",
+        "financebench_id_00941",
+        "financebench_id_02987",
+        "financebench_id_07966",
+        "financebench_id_00685",
+        "financebench_id_01902",
+        "financebench_id_00956",
+        "financebench_id_00382",
+        "financebench_id_00605",
+        "financebench_id_00606",
+        "financebench_id_00521",
+        "financebench_id_00216"
+      ]
+    }
+  },
+  "candidate_recall": 0.8548387096774194
+}
