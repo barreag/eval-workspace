@@ -1,0 +1,42 @@
+{
+  "81d5eddb-19d6-4a84-ab2a-521c3d336fc4": {
+    "ticker": "COP",
+    "answer": "13620",
+    "unit": "millions of US dollars"
+  },
+  "aa2cb7d8-cac5-4f65-bc4a-ec5a405f2fb1": {
+    "ticker": "CTRA",
+    "answer": "291",
+    "unit": "millions of US dollars"
+  },
+  "554d8d56-fbb1-43cc-a677-7c354a8cf101": {
+    "ticker": "EPD",
+    "answer": "586",
+    "unit": "millions of US dollars"
+  },
+  "632ad1e9-94f1-4d9a-b360-4fd25eeb7d09": {
+    "ticker": "GM",
+    "answer": "2.6%",
+    "unit": "percent"
+  },
+  "ab88613a-25b1-4503-a51c-581e85aee3d6": {
+    "ticker": "KMI",
+    "answer": "26.05",
+    "unit": "MBbl/d"
+  },
+  "af920bfb-a4c7-4e40-88b4-d693529f7190": {
+    "ticker": "WMB",
+    "answer": "323",
+    "unit": "millions of US dollars"
+  },
+  "df8c8e30-17ec-4100-adf1-ce0cf84ed771": {
+    "ticker": "XOM",
+    "answer": "4333",
+    "unit": "MBOED"
+  },
+  "5be93697-438f-4489-92a6-9ea64447c475": {
+    "ticker": "AMGN",
+    "answer": "63557121",
+    "unit": "securities"
+  }
+}

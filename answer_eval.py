@@ -123,13 +123,13 @@ def render(excerpts):
     return "\n\n".join(f"[{item['id']}] {item['text']}" for item in excerpts)
 
 
-def pack(windows, allowed):
+def pack(windows, allowed, token_count=tokens):
     chosen = []
     for item in windows:
-        if item["page"] in allowed and tokens(render(chosen + [item])) <= BUDGET:
+        if item["page"] in allowed and token_count(render(chosen + [item])) <= BUDGET:
             chosen.append(item)
     context = render(chosen)
-    return chosen, context, tokens(context)
+    return chosen, context, token_count(context)
 
 
 def generate(question, context):
