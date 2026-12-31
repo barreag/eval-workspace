@@ -75,3 +75,49 @@ python3 answer_eval.py dev
 python3 answer_report.py > ANSWER_RESULTS.md
 python3 -m unittest
 ```
+
+Run `PYTHONPATH=../retrieval-lab python3 answer_alignment.py` to regenerate
+the full-filing label alignment archive. Strict annotation-backed accuracy
+uses cases for which every evidence fragment can be aligned somewhere in the
+filing. Numeric correctness keeps all eligible paired cases. Alignment
+changes only the reporting denominator and never enters the router, excerpt
+packer, or generator.
+
+A separate regression check called the shared runtime router on all 62
+FinanceBench dev questions. Its lexical top-five ranking and risk score both
+reproduced the archived values on every case. Unsearchable PDFs, empty matches,
+missing hybrid hits and invalid thresholds now return an escalation.
+
+## Generator diagnostic
+
+The 0.5B model failed to answer any fresh question correctly. Replay the
+cases where both arms packed every matched evidence fragment with the
+[Qwen2.5-1.5B-Instruct Q4_K_M checkpoint](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf).
+The larger artifact SHA-256 is
+`6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`.
+Restart the same server with that model and run `python3 answer_probe.py`.
+The diagnostic verifies packed excerpt IDs and token counts against the
+first run. It holds the prompts, model family, budget and generation settings
+fixed while changing model size. The three evidence-complete pairs are a
+diagnostic subset of the original sample.
+
+## Verdict
+
+The wider pool found one additional complete evidence set in each cohort.
+That did not carry through to answer accuracy. On fresh issuers, the number
+of fully packed cases stayed at three. On physical pages it fell from five
+to three. The Ulta buyback question shows the gap. Page 2 entered the wider
+pool, but the prompt still omitted the two repurchase values.
+
+The 0.5B model answered zero fresh questions correctly and gave a number
+on one of four empty-context controls. On the seven physical-page questions,
+one top-five response gave the right number with extra off-label citations.
+There were zero supported correct answers in either arm. The 1.5B model also
+missed all three evidence-complete fresh pairs. For the termination-percentage
+case, both prompts included the two required counts and the 1.5B model still
+returned an incorrect percentage.
+
+These results do not support promoting a wider default or refitting a routing
+threshold on this sample. The diagnostic is limited by the small generators,
+the fresh-set evidence alignment rate of eight of 20, and the small targeted
+physical-page cohort.

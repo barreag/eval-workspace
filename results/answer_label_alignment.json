@@ -1,0 +1,163 @@
+{
+  "ABC/2005/page_49.pdf-4": {
+    "expected": [
+      0
+    ],
+    "aligned": [
+      0
+    ]
+  },
+  "ANET/2015/page_156.pdf-2": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": [
+      0
+    ]
+  },
+  "BKNG/2016/page_33.pdf-3": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": [
+      1
+    ]
+  },
+  "CDW/2015/page_70.pdf-2": {
+    "expected": [
+      0
+    ],
+    "aligned": []
+  },
+  "CE/2009/page_65.pdf-2": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": []
+  },
+  "D/2002/page_87.pdf-1": {
+    "expected": [
+      0
+    ],
+    "aligned": []
+  },
+  "DG/2007/page_67.pdf-1": {
+    "expected": [
+      0
+    ],
+    "aligned": []
+  },
+  "DXC/2018/page_56.pdf-1": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": []
+  },
+  "ECL/2017/page_69.pdf-1": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": [
+      0,
+      1
+    ]
+  },
+  "EL/2008/page_59.pdf-2": {
+    "expected": [
+      0
+    ],
+    "aligned": []
+  },
+  "EMR/2017/page_78.pdf-1": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": [
+      0,
+      1
+    ]
+  },
+  "EOG/2018/page_75.pdf-2": {
+    "expected": [
+      0
+    ],
+    "aligned": []
+  },
+  "GRMN/2008/page_85.pdf-2": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": [
+      0,
+      1
+    ]
+  },
+  "MAR/2018/page_43.pdf-2": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": [
+      0,
+      1
+    ]
+  },
+  "MKTX/2004/page_99.pdf-3": {
+    "expected": [
+      0
+    ],
+    "aligned": [
+      0
+    ]
+  },
+  "MRK/2013/page_125.pdf-3": {
+    "expected": [
+      0
+    ],
+    "aligned": [
+      0
+    ]
+  },
+  "NCLH/2018/page_97.pdf-2": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": [
+      0,
+      1
+    ]
+  },
+  "RL/2008/page_23.pdf-2": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": []
+  },
+  "TMUS/2017/page_29.pdf-4": {
+    "expected": [
+      0,
+      1
+    ],
+    "aligned": []
+  },
+  "WRK/2018/page_107.pdf-4": {
+    "expected": [
+      0,
+      1,
+      2
+    ],
+    "aligned": [
+      1,
+      2
+    ]
+  }
+}

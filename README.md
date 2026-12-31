@@ -92,3 +92,8 @@ for the separate FinQA evidence-unit and FinanceBench page experiments.
 ## Multi-statement slot reservation and runtime router
 
 [Router protocol and verdict](ROUTER.md) · [FinanceBench dev and blind FinQA results](ROUTER_RESULTS.md)
+
+## Cited-answer candidate-budget test
+
+See the [paired protocol and router parity notes](ANSWER_EVAL.md) and the
+[top-five versus top-15 results](ANSWER_RESULTS.md).
