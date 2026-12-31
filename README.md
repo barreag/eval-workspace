@@ -107,3 +107,10 @@ FinRank packer validation. Protocol and packet details:
 [CASE_STUDY_PROTOCOL.md](CASE_STUDY_PROTOCOL.md),
 [ANSWER_V2.md](ANSWER_V2.md), and
 [ANSWER_V2_RESULTS.md](ANSWER_V2_RESULTS.md).
+
+## Track 3: Improved parsing and PageIndex top-layer navigation
+
+See [TRACK3.md](TRACK3.md) for the frozen baseline scorecard and protocol, and
+[TRACK3_RESULTS.md](TRACK3_RESULTS.md) for `pymupdf-structured`, `Docling`,
+deterministic PageIndex, and LLM PageIndex (`openai/gpt-oss-20b` on Groq)
+results against `B0`.

@@ -1,0 +1,27 @@
+{
+  "by_doc": {
+    "ULTABEAUTY_2023Q4_EARNINGS": {
+      "pages": 9,
+      "build_s": 362.9546390979667,
+      "sec_per_page": 40.328293233107416,
+      "peak_rss_mb": 1733.3203125,
+      "headings": 17,
+      "tree_source": "headings",
+      "tree_nodes": 16,
+      "table_lines": 153
+    },
+    "MGMRESORTS_2022Q4_EARNINGS": {
+      "pages": 15,
+      "build_s": 400.66906025400385,
+      "sec_per_page": 26.711270683600258,
+      "peak_rss_mb": 1733.3203125,
+      "headings": 28,
+      "tree_source": "headings",
+      "tree_nodes": 19,
+      "table_lines": 221
+    }
+  },
+  "cohort": "slice5",
+  "total_pages": 24,
+  "total_build_s": 763.6236993519706
+}
