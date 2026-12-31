@@ -80,3 +80,7 @@ for the separate FinQA evidence-unit and FinanceBench page experiments.
 ## Reranker replacement
 
 [Reranker comparison protocol and verdict](RERANKER.md) · [FinanceBench results](RERANKER_RESULTS.md)
+
+## Track 1: Structured lexical retrieval
+
+[Track 1 protocol and verdict](TRACK1.md) · [FinanceBench dev ablation and blind FinQA results](TRACK1_RESULTS.md)
