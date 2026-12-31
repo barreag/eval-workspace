@@ -1,0 +1,29 @@
+name: Evaluation and trace checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          path: eval-workspace
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          repository: barreag/retrieval-lab
+          ref: 4549430df2e28aaab96cd3e49b6c336a7d6f9f9b
+          path: retrieval-lab
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          repository: barreag/design-ai-evals-skill
+          ref: 51940b28f051589cd2b438dfdb1771c8b8e53ab7
+          path: eval-skill
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.14'
+      - name: Audit frozen traces and graders without model downloads
+        working-directory: eval-workspace
+        env:
+          PYTHONPATH: ../retrieval-lab:../eval-skill/scripts
+        run: python -m unittest discover -v
