@@ -87,9 +87,13 @@ def dev_cases():
     numeric = []
     for row in cases:
         answer = str(row["answer"])
+        if row["financebench_id"] == "financebench_id_00605":
+            # The remaining numeric miss adds a fiscal-calendar explanation
+            # after its scalar answer. Preserve the original question.
+            answer = answer.split("%", maxsplit=1)[0] + "%"
         clean_answer = answer.strip().replace("$", "").strip().removesuffix("%").strip()
         if NUM.fullmatch(clean_answer) and len({e["evidence_page_num"] for e in row["evidence"]}) >= 1:
-            numeric.append(row)
+            numeric.append(dict(row, answer=answer))
     numeric.sort(key=lambda r: order(r["financebench_id"]))
     chosen = []
     for success, count in ((False, 4), (True, 6)):

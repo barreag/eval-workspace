@@ -154,11 +154,14 @@ def generate(question, context):
     return answer, raw, elapsed, response.get("timings", {})
 
 
-def evaluate(case, pages, windows):
+def evaluate(case, pages, windows, completions):
     start = perf_counter()
     excerpts, context, token_count = pack(windows, set(pages))
     pack_ms = 1000 * (perf_counter() - start)
-    answer, raw, gen_ms, timings = generate(case["question"], context)
+    reused = context in completions
+    if not reused:
+        completions[context] = generate(case["question"], context)
+    answer, raw, gen_ms, timings = completions[context]
     s = answer.get("a", "").strip()
     cites = answer.get("c", [])
     by_id = {x["id"]: x for x in excerpts}
@@ -176,7 +179,7 @@ def evaluate(case, pages, windows):
                 supported=grounded, outcome=int(correct and grounded),
                 candidate_gold=sorted(coverage(case, [{"page": p, "text": case["units"][p]} for p in pages])),
                 packed_gold=sorted(coverage(case, excerpts)), pack_ms=pack_ms,
-                generation_ms=gen_ms, timings=timings)
+                generation_ms=gen_ms, reused_identical_prompt=reused, timings=timings)
 
 
 def run(name):
@@ -200,10 +203,11 @@ def run(name):
         record = dict(case_id=cid, group_id=case["group_id"], target=sorted(expected(case)),
                       route=decision["decision"], risk=decision["risk"], route_ms=route_ms, window_ms=window_ms)
         budgets = (5, 15) if i % 2 == 0 else (15, 5)
+        completions = {}
         for k in budgets:
-            record[str(k)] = evaluate(case, pages[:k], windows)
+            record[str(k)] = evaluate(case, pages[:k], windows, completions)
         if cid in controls:
-            record["control"] = evaluate(case, [], [])
+            record["control"] = evaluate(case, [], [], completions)
         with output.open("a") as stream:
             print(json.dumps(record), file=stream)
         print(f"{i+1}/{len(cases)} {cid}", flush=True)

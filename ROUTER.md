@@ -68,3 +68,13 @@ python3 -m unittest -v
 - **Caveat:** FinanceBench `selection` and `test` remain sealed; keep the CLI
   default unchanged until confirmed on fresh multi-page SEC filings (`FinDER`
   / `DocFinQA`).
+
+## Runtime parity update
+
+The tables above describe the historical router experiment. Its FinanceBench
+Gate B combined slot outcomes with semantic overlap from a previously archived
+candidate pool. The CLI cannot use that estimate as a calibrated guarantee.
+The [paired answer experiment](ANSWER_EVAL.md) calls the CLI's shared
+`router.route_query` implementation and evaluates the existing lexical gate
+against actual top-five and top-15 answers. It reports the frozen policy's
+observed outcomes without fitting another threshold on the fresh cases.
