@@ -49,3 +49,8 @@ python answer_v2.py fresh
 python answer_v2_report.py > ANSWER_V2_RESULTS.md
 python -m unittest
 ```
+
+A development-only schema smoke test exposed a prose explanation in the
+numeric field. Before the scored replay, the answer schema was constrained
+to a numeric string or `MISSING_EVIDENCE`, a short calculation expression
+and up to four citation IDs. The final replay uses that schema in every arm.

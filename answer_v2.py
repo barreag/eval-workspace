@@ -13,9 +13,14 @@ TOKENIZER = ROOT / "qwen3-tokenizer.json"
 CHECKPOINT_SHA = "e0ba675d86ab277c61701c6793659b2ae801d95e3be791464c321e6fbf613be2"
 SCHEMA_V2 = {
     **SCHEMA, "required": ["w", "a", "c"],
-    "properties": {"w": {"type": "string"}, **SCHEMA["properties"]},
+    "properties": {
+        "w": {"type": "string", "maxLength": 36},
+        "a": {"type": "string", "pattern": r"^(MISSING_EVIDENCE|[-+]?[0-9][0-9,]*(\.[0-9]+)?%?)$"},
+        "c": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 99},
+              "maxItems": 4},
+    },
 }
-PROTOCOL = "v2-qwen3-4b-row-packets"
+PROTOCOL = "v2-qwen3-4b-row-packets-numeric"
 
 
 def packet_digest(context):
@@ -74,7 +79,7 @@ def generate(question, context):
     )
     start = perf_counter()
     response = call("completion", {"prompt": prompt, "json_schema": SCHEMA_V2, "temperature": 0,
-                                   "n_predict": 72, "cache_prompt": True, "seed": 42})
+                                   "n_predict": 64, "cache_prompt": True, "seed": 42})
     elapsed = 1000 * (perf_counter()-start)
     raw = response["content"]
     try:
@@ -103,6 +108,8 @@ def evaluate(case, packet, completions):
 
 def run(name):
     rows = read_lines(ROOT / f"answer_v2_{name}_packets.jsonl")
+    if any(row["protocol"] != PROTOCOL for row in rows):
+        raise ValueError("Regenerate packets for this protocol")
     output = Path(f"results/answer_v2_{name}.jsonl")
     prior = read_lines(output) if output.exists() else []
     if any(r["protocol"] != PROTOCOL or r["model_sha256"] != CHECKPOINT_SHA for r in prior):
