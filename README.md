@@ -67,3 +67,8 @@ pickle protocol 5. The skill validates the contract and computes paired company
 intervals with 10,000 draws and seed 42. Its diagnosis probes were inconclusive
 because model and prompt interventions were unavailable. Reviewed misses support
 testing the query layer without establishing a unique cause.
+
+## Dense retrieval and fusion
+
+See the [fixed transfer protocol](FUSION.md) and [results by company](FUSION_RESULTS.md)
+for the separate FinQA evidence-unit and FinanceBench page experiments.
