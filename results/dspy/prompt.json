@@ -1,0 +1,21 @@
+{
+  "protocol": 2,
+  "model": "openai/gpt-oss-120b",
+  "dspy_version": "3.2.1",
+  "seed": 42,
+  "calculator_sha256": "4ac21b0e9cf6e11f03003f22c57d546390d74084e9bd06c97d8406914b899bf0",
+  "fit_ids": [
+    "financebench_id_00605",
+    "financebench_id_02987",
+    "financebench_id_03029"
+  ],
+  "tune_ids": [
+    "financebench_id_05718",
+    "financebench_id_03471",
+    "financebench_id_03849",
+    "financebench_id_03531"
+  ],
+  "handwritten": "Read only the numbered filing excerpts. Match the requested metric, company, fiscal period, and units. Identify every source value needed before choosing the calculation. Give each value a short verbatim quote that contains the number and identifies its row or meaning. Use x1, x2, and so on in the order of the operands. For a lookup use x1. For a calculation return a formula in those variables. Convert units explicitly. For percentage results multiply the ratio by 100 in the expression and set percent to true. If an operand is missing or the period cannot be verified, return an empty expression, no operands, and percent false.",
+  "optimized": "Read only the numbered filing excerpts. Match the requested metric, company, fiscal period, and units. Identify every source value needed before choosing the calculation. Give each value a short verbatim quote that contains the number and identifies its row or meaning. Use x1, x2, and so on in the order of the operands. For a lookup use x1. For a calculation return a formula in those variables. Convert units explicitly. For percentage results multiply the ratio by 100 in the expression and set percent to true. If an operand is missing or the period cannot be verified, return an empty expression, no operands, and percent false.",
+  "tune_score": 25.0
+}

@@ -1,0 +1,14 @@
+{
+  "version": "note-answer-fallback-v2-year-check",
+  "lexical_depth": 5,
+  "evidence_tokens": 768,
+  "risk_threshold": 0.716,
+  "risk_weights": {
+    "judgment": 0.4,
+    "flat_margin": 0.4,
+    "no_stmt": 0.2
+  },
+  "min_hop_terms": 2,
+  "model": "openai/gpt-oss-120b",
+  "verify_answer_year": true
+}

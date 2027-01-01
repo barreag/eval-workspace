@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           repository: barreag/retrieval-lab
-          ref: 320b808fae990c97dd2b1e957508d16fef9a9429
+          ref: b1558cab62925c7d5a950976ed76949a1aae0426
           path: retrieval-lab
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:

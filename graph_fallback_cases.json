@@ -1,0 +1,180 @@
+{
+  "sources": {
+    "F": {
+      "url": "https://s205.q4cdn.com/882619693/files/doc_financials/2024/ar/Ford-2024-Annual-Report.pdf",
+      "sha256": "54277071020da5fd7bb3e4fb9cef79a47886d92258e5849d310290d9d65bd8f4"
+    },
+    "LNG": {
+      "url": "https://lngir.cheniere.com/sec-filings/annual-reports/content/0001193125-25-075183/0001193125-25-075183.pdf",
+      "sha256": "e1d0cc3b706d018a3ce9d2f9c6fd8d35809ca954fabd8c6a681664c08384ca55"
+    },
+    "MRNA": {
+      "url": "https://irp.cdn-website.com/89dd0539/files/uploaded/mrna013406-ars.pdf",
+      "sha256": "c7999ba3658d9b19ade2aed3e74c5e3f5851805ddfebef9cdec891f6c42c7a12"
+    },
+    "TSLA": {
+      "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025003063/tsla-20241231-gen.pdf",
+      "sha256": "2957d89daa2066035df5cf56f3586dd3c25a20a8e366fcf4da866e7e48c1a504"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "F-total-revenue",
+      "group_id": "F",
+      "kind": "statement",
+      "question": "What was Ford Motor Company’s consolidated revenue for FY2024 in millions of US dollars?",
+      "answer": "184992",
+      "anchors": {
+        "112": [
+          "total revenues",
+          "184,992"
+        ]
+      }
+    },
+    {
+      "case_id": "F-vehicle-revenue",
+      "group_id": "F",
+      "kind": "note",
+      "question": "In Ford Motor Company’s FY2024 revenue breakdown by major source, what were consolidated revenues from vehicles, parts and accessories in millions of US dollars?",
+      "answer": "167218",
+      "anchors": {
+        "125": [
+          "vehicles parts and accessories",
+          "167,218"
+        ]
+      }
+    },
+    {
+      "case_id": "F-current-deferred",
+      "group_id": "F",
+      "kind": "note",
+      "question": "By how many millions of US dollars did Ford Motor Company’s current deferred revenue increase between year-end 2023 and year-end 2024?",
+      "answer": "816",
+      "anchors": {
+        "149": [
+          "deferred revenue",
+          "2,515",
+          "3,331"
+        ]
+      }
+    },
+    {
+      "case_id": "LNG-total-revenue",
+      "group_id": "LNG",
+      "kind": "statement",
+      "question": "What was Cheniere Energy, Inc.’s FY2024 total revenue in millions of US dollars?",
+      "answer": "15703",
+      "anchors": {
+        "57": [
+          "total revenues",
+          "15,703"
+        ]
+      }
+    },
+    {
+      "case_id": "LNG-terminal-construction",
+      "group_id": "LNG",
+      "kind": "note",
+      "question": "What was the construction-in-process balance for Cheniere Energy, Inc.’s terminal and related assets at December 31, 2024, in millions of US dollars?",
+      "answer": "5486",
+      "anchors": {
+        "70": [
+          "construction in process",
+          "5,486"
+        ]
+      }
+    },
+    {
+      "case_id": "LNG-supply-net-assets",
+      "group_id": "LNG",
+      "kind": "note",
+      "question": "After balance-sheet offsetting, what were Cheniere Energy, Inc.’s net assets from liquefaction supply derivatives as of December 31, 2024, in millions of US dollars?",
+      "answer": "2008",
+      "anchors": {
+        "75": [
+          "net assets",
+          "2,008"
+        ]
+      }
+    },
+    {
+      "case_id": "MRNA-rd",
+      "group_id": "MRNA",
+      "kind": "statement",
+      "question": "What was Moderna’s FY2024 consolidated research and development expense in millions of US dollars?",
+      "answer": "4543",
+      "anchors": {
+        "132": [
+          "research and development",
+          "4,543"
+        ]
+      }
+    },
+    {
+      "case_id": "MRNA-grant-revenue",
+      "group_id": "MRNA",
+      "kind": "note",
+      "question": "How much total grant revenue did Moderna report for FY2024, in millions of US dollars?",
+      "answer": "37",
+      "anchors": {
+        "148": [
+          "total grant revenue",
+          "37"
+        ]
+      }
+    },
+    {
+      "case_id": "MRNA-inventory-drop",
+      "group_id": "MRNA",
+      "kind": "note",
+      "question": "By how many millions of US dollars did Moderna’s current inventory decline from December 31, 2023 to December 31, 2024?",
+      "answer": "85",
+      "anchors": {
+        "153": [
+          "total inventory",
+          "117",
+          "202"
+        ]
+      }
+    },
+    {
+      "case_id": "TSLA-auto-sales",
+      "group_id": "TSLA",
+      "kind": "statement",
+      "question": "What was Tesla’s FY2024 automotive sales revenue, excluding leasing and regulatory credits, in millions of US dollars?",
+      "answer": "72480",
+      "anchors": {
+        "51": [
+          "automotive sales",
+          "72,480"
+        ]
+      }
+    },
+    {
+      "case_id": "TSLA-ai-infrastructure",
+      "group_id": "TSLA",
+      "kind": "note",
+      "question": "What was Tesla’s gross AI infrastructure balance in its property, plant and equipment disclosure at December 31, 2024, in millions of US dollars?",
+      "answer": "5152",
+      "anchors": {
+        "75": [
+          "ai infrastructure",
+          "5,152"
+        ]
+      }
+    },
+    {
+      "case_id": "TSLA-auto-depreciation",
+      "group_id": "TSLA",
+      "kind": "note",
+      "question": "According to Tesla’s segment disclosure, how much depreciation and amortization was included in automotive cost of revenues in FY2024, in billions of US dollars?",
+      "answer": "3.68",
+      "anchors": {
+        "93": [
+          "depreciation and amortization",
+          "3.68"
+        ]
+      }
+    }
+  ]
+}

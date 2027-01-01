@@ -68,7 +68,7 @@ def prepare():
         print(f"Prepared {len(records)} {name} pairs", flush=True)
 
 
-def generate(question, context):
+def generate(question, context, *, timeout=240):
     prompt = (
         "<|im_start|>system\n"
         "Use only the labeled filing excerpts. Match the metric, year, and units. "
@@ -82,7 +82,8 @@ def generate(question, context):
     )
     start = perf_counter()
     response = call("completion", {"prompt": prompt, "json_schema": SCHEMA_V2, "temperature": 0,
-                                   "n_predict": 64, "cache_prompt": True, "seed": 42})
+                                   "n_predict": 64, "cache_prompt": True, "seed": 42},
+                    timeout=timeout)
     elapsed = 1000 * (perf_counter()-start)
     raw = response["content"]
     try:

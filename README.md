@@ -120,3 +120,14 @@ results against `B0`.
 See [TRACK4.md](TRACK4.md) for the frozen `B0` protocol and
 [TRACK4_RESULTS.md](TRACK4_RESULTS.md) for always-on `Note N` hops, soft
 PageIndex fusion, optional FAISS voting, and scout-then-zoom Docling packing.
+
+## DSPy and cited calculation
+
+See [the DSPy protocol](DSPY_EVAL.md) and [the paired results](DSPY_RESULTS.md)
+for instruction tuning and the comparison against the current hosted answer prompt.
+
+## Note graph as an answer fallback
+
+See [the frozen policy and full-filing protocol](GRAPH_FALLBACK.md) and
+[the fresh-issuer results](GRAPH_FALLBACK_RESULTS.md) for the lexical-first answer
+comparison with note expansion on low-confidence cases.

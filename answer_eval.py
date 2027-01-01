@@ -22,10 +22,10 @@ SCHEMA = {
 }
 
 
-def call(path, data):
+def call(path, data, *, timeout=240):
     request = Request(f"http://127.0.0.1:{PORT}/{path}", data=json.dumps(data).encode(),
                       headers={"Content-Type": "application/json"})
-    with urlopen(request, timeout=240) as response:
+    with urlopen(request, timeout=timeout) as response:
         return json.load(response)
 
 
