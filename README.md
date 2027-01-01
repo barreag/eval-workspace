@@ -114,3 +114,9 @@ See [TRACK3.md](TRACK3.md) for the frozen baseline scorecard and protocol, and
 [TRACK3_RESULTS.md](TRACK3_RESULTS.md) for `pymupdf-structured`, `Docling`,
 deterministic PageIndex, and LLM PageIndex (`openai/gpt-oss-20b` on Groq)
 results against `B0`.
+
+## Track 4: Lazy Docling packing and PageIndex/GraphRAG fusion
+
+See [TRACK4.md](TRACK4.md) for the frozen `B0` protocol and
+[TRACK4_RESULTS.md](TRACK4_RESULTS.md) for always-on `Note N` hops, soft
+PageIndex fusion, optional FAISS voting, and scout-then-zoom Docling packing.

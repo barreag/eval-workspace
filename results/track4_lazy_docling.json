@@ -1,0 +1,25 @@
+{
+  "case_id": "financebench_id_00601",
+  "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+  "pages": [
+    1,
+    5,
+    0,
+    2,
+    8
+  ],
+  "full_filing_pages": 9,
+  "lazy_pages": 5,
+  "elapsed_s": 257.7387370149954,
+  "build_ms": 217550.32008996932,
+  "sec_per_page": 51.547747402999086,
+  "replacement_chars": {
+    "1": 3403,
+    "5": 8977,
+    "0": 4303,
+    "2": 2705,
+    "8": 4062
+  },
+  "unselected_unchanged": true,
+  "hops": []
+}
