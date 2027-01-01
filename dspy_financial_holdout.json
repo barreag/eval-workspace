@@ -1,0 +1,835 @@
+{
+  "version": "financial-holdout-v1",
+  "sources": {
+    "COIN": {
+      "issuer": "Coinbase",
+      "report_currency": "USD",
+      "url": "https://s27.q4cdn.com/397450999/files/doc_financials/2024/q4/Coinbase-Global-Inc-2024-10K-for-IR.pdf",
+      "sha256": "8ac69c453d362d9eb0ab4a0cd34fbcce0eb3b1a80ce95f0b041a56942d1abc32"
+    },
+    "DASH": {
+      "issuer": "DoorDash",
+      "report_currency": "USD",
+      "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001792789/aeca7e23-8d42-4801-b126-a91f295b1549.pdf",
+      "sha256": "57ee0a61ef4a7d72f7e335fad0e95347c53d81a361df8b4bdcc83c13d259e624"
+    },
+    "DUOL": {
+      "issuer": "Duolingo",
+      "report_currency": "USD",
+      "url": "https://stocklight.com/stocks/us/nasdaq-duol/duolingo/annual-reports/nasdaq-duol-2025-10K-25681497.pdf",
+      "sha256": "85bcdb2ce9ad9af3203778e0a09ac40916854ce85d0e69824022a6e5248dd2cf"
+    },
+    "PLTR": {
+      "issuer": "Palantir",
+      "report_currency": "USD",
+      "url": "https://investors.palantir.com/files/2024%20FY%20PLTR%2010-K.pdf",
+      "sha256": "d525792fef879690ce3d052eea1540047127572b8b31fad6678cf39fbb4703b8"
+    },
+    "RBLX": {
+      "issuer": "Roblox",
+      "report_currency": "USD",
+      "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001315098/620e2dbb-bc8a-4c8f-8548-1c868c8a5622.pdf",
+      "sha256": "06dcd15f3455bdab96c47677fe83edc1e356a631d7f51210d7272f9ac0abc271"
+    },
+    "RIVN": {
+      "issuer": "Rivian",
+      "report_currency": "USD",
+      "url": "https://d5bp8bijhhba2.cloudfront.net/pdf/5467ddbf0f3e1ad3c7e2f182263c3cb5f2b33c46c0f892051edf729a24dc56a7.pdf",
+      "sha256": "35417b0e58b62a835d00896d401eb8bba5d8b6a0a24471c20dbe574874eeb543"
+    },
+    "UBER": {
+      "issuer": "Uber",
+      "report_currency": "USD",
+      "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001543151/a05d1617-4787-43eb-8018-5ccf90c7ecf8.pdf",
+      "sha256": "ab5f074a0afc29ad8b0ab365a83e4bc6dc5781feacc16c2062ada10ffb759920"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "COIN-operating-loss-fy23",
+      "group_id": "COIN",
+      "kind": "lookup",
+      "question": "What was Coinbase's FY2023 Operating income (loss), as reported in millions of US dollars? Preserve the accounting sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Operating income (loss)",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "-161.662",
+      "anchors": {
+        "121": [
+          "Operating income (loss)",
+          "161662"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Operating income (loss)",
+          "year": 2023,
+          "value": "-161662",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "COIN-revenue-change",
+      "group_id": "COIN",
+      "kind": "change",
+      "question": "What was the change in Coinbase's Total revenue from FY2023 to FY2024, in millions of US dollars? Subtract the earlier year from the later year.",
+      "contract": {
+        "operation": "change",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Total revenue",
+            "year": 2024
+          },
+          {
+            "metric": "Total revenue",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "3455.645",
+      "anchors": {
+        "121": [
+          "Total revenue",
+          "6564028",
+          "3108383"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Total revenue",
+          "year": 2024,
+          "value": "6564028",
+          "unit": "usd_thousands"
+        },
+        {
+          "metric": "Total revenue",
+          "year": 2023,
+          "value": "3108383",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "COIN-operating-margin",
+      "group_id": "COIN",
+      "kind": "margin",
+      "question": "What percentage of FY2024 Total revenue was Coinbase's FY2024 Operating income (loss)? Round to two decimal places.",
+      "contract": {
+        "operation": "margin",
+        "output_unit": "percent",
+        "operands": [
+          {
+            "metric": "Operating income (loss)",
+            "year": 2024
+          },
+          {
+            "metric": "Total revenue",
+            "year": 2024
+          }
+        ]
+      },
+      "answer": "35.15%",
+      "anchors": {
+        "121": [
+          "Operating income (loss)",
+          "2307160",
+          "Total revenue",
+          "6564028"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Operating income (loss)",
+          "year": 2024,
+          "value": "2307160",
+          "unit": "usd_thousands"
+        },
+        {
+          "metric": "Total revenue",
+          "year": 2024,
+          "value": "6564028",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "DASH-operating-loss-fy24",
+      "group_id": "DASH",
+      "kind": "lookup",
+      "question": "What was DoorDash's FY2024 Loss from operations, as reported in millions of US dollars? Preserve the accounting sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Loss from operations",
+            "year": 2024
+          }
+        ]
+      },
+      "answer": "-38",
+      "anchors": {
+        "74": [
+          "Loss from operations",
+          "38"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Loss from operations",
+          "year": 2024,
+          "value": "-38",
+          "unit": "usd_millions"
+        }
+      ]
+    },
+    {
+      "case_id": "DASH-reported-loss-percent",
+      "group_id": "DASH",
+      "kind": "lookup",
+      "question": "What was DoorDash's FY2024 Loss from operations, as reported in percent? Use the reported percentage of revenue, including its sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "percent",
+        "operands": [
+          {
+            "metric": "Loss from operations",
+            "year": 2024
+          }
+        ]
+      },
+      "answer": "-1%",
+      "anchors": {
+        "57": [
+          "Loss from operations",
+          "1"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Loss from operations",
+          "year": 2024,
+          "value": "-1",
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "case_id": "DASH-revenue-growth",
+      "group_id": "DASH",
+      "kind": "growth",
+      "question": "What was DoorDash's Revenue growth from FY2023 to FY2024 as a percentage of the earlier year's revenue? Round to two decimal places.",
+      "contract": {
+        "operation": "growth",
+        "output_unit": "percent",
+        "operands": [
+          {
+            "metric": "Revenue",
+            "year": 2024
+          },
+          {
+            "metric": "Revenue",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "24.17%",
+      "anchors": {
+        "74": [
+          "Revenue",
+          "10722",
+          "8635"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Revenue",
+          "year": 2024,
+          "value": "10722",
+          "unit": "usd_millions"
+        },
+        {
+          "metric": "Revenue",
+          "year": 2023,
+          "value": "8635",
+          "unit": "usd_millions"
+        }
+      ]
+    },
+    {
+      "case_id": "DUOL-operating-loss-fy23",
+      "group_id": "DUOL",
+      "kind": "lookup",
+      "question": "What was Duolingo's FY2023 Income (loss) from operations, as reported in millions of US dollars? Preserve the accounting sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Income (loss) from operations",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "-13.259",
+      "anchors": {
+        "88": [
+          "Income (loss) from operations",
+          "13259"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Income (loss) from operations",
+          "year": 2023,
+          "value": "-13259",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "DUOL-revenue-change",
+      "group_id": "DUOL",
+      "kind": "change",
+      "question": "What was the change in Duolingo's Revenues from FY2023 to FY2024, in millions of US dollars? Subtract the earlier year from the later year.",
+      "contract": {
+        "operation": "change",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Revenues",
+            "year": 2024
+          },
+          {
+            "metric": "Revenues",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "216.915",
+      "anchors": {
+        "88": [
+          "Revenues",
+          "748024",
+          "531109"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Revenues",
+          "year": 2024,
+          "value": "748024",
+          "unit": "usd_thousands"
+        },
+        {
+          "metric": "Revenues",
+          "year": 2023,
+          "value": "531109",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "DUOL-gross-margin",
+      "group_id": "DUOL",
+      "kind": "margin",
+      "question": "What percentage of FY2024 Revenues was Duolingo's FY2024 Gross profit? Round to two decimal places.",
+      "contract": {
+        "operation": "margin",
+        "output_unit": "percent",
+        "operands": [
+          {
+            "metric": "Gross profit",
+            "year": 2024
+          },
+          {
+            "metric": "Revenues",
+            "year": 2024
+          }
+        ]
+      },
+      "answer": "72.78%",
+      "anchors": {
+        "88": [
+          "Gross profit",
+          "544379",
+          "Revenues",
+          "748024"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Gross profit",
+          "year": 2024,
+          "value": "544379",
+          "unit": "usd_thousands"
+        },
+        {
+          "metric": "Revenues",
+          "year": 2024,
+          "value": "748024",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "PLTR-operating-loss-fy22",
+      "group_id": "PLTR",
+      "kind": "lookup",
+      "question": "What was Palantir's FY2022 Income (loss) from operations, as reported in millions of US dollars? Preserve the accounting sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Income (loss) from operations",
+            "year": 2022
+          }
+        ]
+      },
+      "answer": "-161.201",
+      "anchors": {
+        "84": [
+          "Income (loss) from operations",
+          "161201"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Income (loss) from operations",
+          "year": 2022,
+          "value": "-161201",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "PLTR-revenue-change-fy22-fy24",
+      "group_id": "PLTR",
+      "kind": "change",
+      "question": "What was the change in Palantir's Revenue from FY2022 to FY2024, in billions of US dollars? Subtract the earlier year from the later year.",
+      "contract": {
+        "operation": "change",
+        "output_unit": "usd_billions",
+        "operands": [
+          {
+            "metric": "Revenue",
+            "year": 2024
+          },
+          {
+            "metric": "Revenue",
+            "year": 2022
+          }
+        ]
+      },
+      "answer": "0.959636",
+      "anchors": {
+        "84": [
+          "Revenue",
+          "2865507",
+          "1905871"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Revenue",
+          "year": 2024,
+          "value": "2865507",
+          "unit": "usd_thousands"
+        },
+        {
+          "metric": "Revenue",
+          "year": 2022,
+          "value": "1905871",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "PLTR-gross-margin",
+      "group_id": "PLTR",
+      "kind": "margin",
+      "question": "What percentage of FY2024 Revenue was Palantir's FY2024 Gross profit? Round to two decimal places.",
+      "contract": {
+        "operation": "margin",
+        "output_unit": "percent",
+        "operands": [
+          {
+            "metric": "Gross profit",
+            "year": 2024
+          },
+          {
+            "metric": "Revenue",
+            "year": 2024
+          }
+        ]
+      },
+      "answer": "80.25%",
+      "anchors": {
+        "84": [
+          "Gross profit",
+          "2299517",
+          "Revenue",
+          "2865507"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Gross profit",
+          "year": 2024,
+          "value": "2299517",
+          "unit": "usd_thousands"
+        },
+        {
+          "metric": "Revenue",
+          "year": 2024,
+          "value": "2865507",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "RBLX-operating-loss-fy24",
+      "group_id": "RBLX",
+      "kind": "lookup",
+      "question": "What was Roblox's FY2024 Loss from operations, as reported in millions of US dollars? Preserve the accounting sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Loss from operations",
+            "year": 2024
+          }
+        ]
+      },
+      "answer": "-1063.317",
+      "anchors": {
+        "281": [
+          "Loss from operations",
+          "1063317"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Loss from operations",
+          "year": 2024,
+          "value": "-1063317",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "RBLX-operating-loss-change",
+      "group_id": "RBLX",
+      "kind": "change",
+      "question": "What was the change in Roblox's Loss from operations from FY2023 to FY2024, in millions of US dollars? Subtract the earlier year from the later year.",
+      "contract": {
+        "operation": "change",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Loss from operations",
+            "year": 2024
+          },
+          {
+            "metric": "Loss from operations",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "195.75",
+      "anchors": {
+        "281": [
+          "Loss from operations",
+          "1063317",
+          "1259067"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Loss from operations",
+          "year": 2024,
+          "value": "-1063317",
+          "unit": "usd_thousands"
+        },
+        {
+          "metric": "Loss from operations",
+          "year": 2023,
+          "value": "-1259067",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "RBLX-revenue-growth",
+      "group_id": "RBLX",
+      "kind": "growth",
+      "question": "What was Roblox's Revenue growth from FY2023 to FY2024 as a percentage of the earlier year's revenue? Round to two decimal places.",
+      "contract": {
+        "operation": "growth",
+        "output_unit": "percent",
+        "operands": [
+          {
+            "metric": "Revenue",
+            "year": 2024
+          },
+          {
+            "metric": "Revenue",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "28.68%",
+      "anchors": {
+        "281": [
+          "Revenue",
+          "3601979",
+          "2799274"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Revenue",
+          "year": 2024,
+          "value": "3601979",
+          "unit": "usd_thousands"
+        },
+        {
+          "metric": "Revenue",
+          "year": 2023,
+          "value": "2799274",
+          "unit": "usd_thousands"
+        }
+      ]
+    },
+    {
+      "case_id": "RIVN-gross-loss-fy24",
+      "group_id": "RIVN",
+      "kind": "lookup",
+      "question": "What was Rivian's FY2024 Gross profit, as reported in millions of US dollars? Preserve the accounting sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Gross profit",
+            "year": 2024
+          }
+        ]
+      },
+      "answer": "-1200",
+      "anchors": {
+        "81": [
+          "Gross profit",
+          "1200"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Gross profit",
+          "year": 2024,
+          "value": "-1200",
+          "unit": "usd_millions"
+        }
+      ]
+    },
+    {
+      "case_id": "RIVN-operating-loss-change",
+      "group_id": "RIVN",
+      "kind": "change",
+      "question": "What was the change in Rivian's Loss from operations from FY2023 to FY2024, in millions of US dollars? Subtract the earlier year from the later year.",
+      "contract": {
+        "operation": "change",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Loss from operations",
+            "year": 2024
+          },
+          {
+            "metric": "Loss from operations",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "1050",
+      "anchors": {
+        "81": [
+          "Loss from operations",
+          "4689",
+          "5739"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Loss from operations",
+          "year": 2024,
+          "value": "-4689",
+          "unit": "usd_millions"
+        },
+        {
+          "metric": "Loss from operations",
+          "year": 2023,
+          "value": "-5739",
+          "unit": "usd_millions"
+        }
+      ]
+    },
+    {
+      "case_id": "RIVN-revenue-growth",
+      "group_id": "RIVN",
+      "kind": "growth",
+      "question": "What was Rivian's Total revenues (Note 4) growth from FY2023 to FY2024 as a percentage of the earlier year's revenue? Round to two decimal places.",
+      "contract": {
+        "operation": "growth",
+        "output_unit": "percent",
+        "operands": [
+          {
+            "metric": "Total revenues (Note 4)",
+            "year": 2024
+          },
+          {
+            "metric": "Total revenues (Note 4)",
+            "year": 2023
+          }
+        ]
+      },
+      "answer": "12.09%",
+      "anchors": {
+        "81": [
+          "Total revenues (Note 4)",
+          "4970",
+          "4434"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Total revenues (Note 4)",
+          "year": 2024,
+          "value": "4970",
+          "unit": "usd_millions"
+        },
+        {
+          "metric": "Total revenues (Note 4)",
+          "year": 2023,
+          "value": "4434",
+          "unit": "usd_millions"
+        }
+      ]
+    },
+    {
+      "case_id": "UBER-operating-loss-fy22",
+      "group_id": "UBER",
+      "kind": "lookup",
+      "question": "What was Uber's FY2022 Income (loss) from operations, as reported in billions of US dollars? Preserve the accounting sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "usd_billions",
+        "operands": [
+          {
+            "metric": "Income (loss) from operations",
+            "year": 2022
+          }
+        ]
+      },
+      "answer": "-1.832",
+      "anchors": {
+        "76": [
+          "Income (loss) from operations",
+          "1832"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Income (loss) from operations",
+          "year": 2022,
+          "value": "-1832",
+          "unit": "usd_millions"
+        }
+      ]
+    },
+    {
+      "case_id": "UBER-operating-income-change",
+      "group_id": "UBER",
+      "kind": "change",
+      "question": "What was the change in Uber's Income (loss) from operations from FY2022 to FY2024, in millions of US dollars? Subtract the earlier year from the later year.",
+      "contract": {
+        "operation": "change",
+        "output_unit": "usd_millions",
+        "operands": [
+          {
+            "metric": "Income (loss) from operations",
+            "year": 2024
+          },
+          {
+            "metric": "Income (loss) from operations",
+            "year": 2022
+          }
+        ]
+      },
+      "answer": "4631",
+      "anchors": {
+        "76": [
+          "Income (loss) from operations",
+          "2799",
+          "1832"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Income (loss) from operations",
+          "year": 2024,
+          "value": "2799",
+          "unit": "usd_millions"
+        },
+        {
+          "metric": "Income (loss) from operations",
+          "year": 2022,
+          "value": "-1832",
+          "unit": "usd_millions"
+        }
+      ]
+    },
+    {
+      "case_id": "UBER-reported-operating-percent",
+      "group_id": "UBER",
+      "kind": "lookup",
+      "question": "What was Uber's FY2024 Income from operations, as reported in percent? Use the reported percentage of revenue, including its sign.",
+      "contract": {
+        "operation": "lookup",
+        "output_unit": "percent",
+        "operands": [
+          {
+            "metric": "Income from operations",
+            "year": 2024
+          }
+        ]
+      },
+      "answer": "6%",
+      "anchors": {
+        "55": [
+          "Income from operations",
+          "6"
+        ]
+      },
+      "source_operands": [
+        {
+          "metric": "Income from operations",
+          "year": 2024,
+          "value": "6",
+          "unit": "percent"
+        }
+      ]
+    }
+  ]
+}

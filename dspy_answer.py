@@ -4,16 +4,23 @@ import json
 import operator
 import re
 from decimal import Decimal, DecimalException, localcontext
+from itertools import permutations
+
+from financial_citations import (NUMBER, OPERAND_COUNTS, expected_result, normalize_text, number_value,
+                                 quote_occurrences, resolve_operand)
 
 MISSING = {"a": "MISSING_EVIDENCE", "c": []}
 INSTRUCTIONS = (
     "Read only the numbered filing excerpts. Match the requested metric, company, fiscal "
     "period, and units. Identify every source value needed before choosing the calculation. "
     "Give each value a short verbatim quote that contains the number and identifies its row "
-    "or meaning. Use x1, x2, and so on in the order of the operands. For a lookup use x1. "
+    "or meaning. Accounting parentheses are negative. Preserve the source sign and any "
+    "percent sign. Use x1, x2, and so on in the order of the operands. For a direct signed "
+    "lookup use x1. Make any requested magnitude conversion explicit in the expression. "
     "For a calculation return a formula in those variables. Convert units explicitly. "
-    "For percentage results multiply the ratio by 100 in the expression and set percent "
-    "to true. If an operand is missing or the period cannot be verified, return an empty "
+    "For a calculated percentage multiply the fractional result by 100 in the expression. "
+    "A quoted percentage is already on that scale. Set percent to true in both cases. "
+    "If an operand is missing or the period cannot be verified, return an empty "
     "expression, no operands, and percent false."
 )
 SCHEMA = {
@@ -38,20 +45,9 @@ SCHEMA = {
         },
     },
 }
-NUMBER = re.compile(
-    r"(?<![\w.,])[-+−]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\w.,])"
-)
 OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
              ast.Div: operator.truediv}
 CONSTANTS = {1, 2, 100, 1_000, 1_000_000, 1_000_000_000}
-
-
-def normalize_text(text):
-    return " ".join(text.casefold().replace("−", "-").split())
-
-
-def decimal_value(text):
-    return Decimal(text.replace(",", "").replace("−", "-"))
 
 
 def calculate(expression, variables):
@@ -81,7 +77,7 @@ def calculate(expression, variables):
     return result
 
 
-def check_output(raw, excerpts):
+def check_output(raw, excerpts, *, contract=None):
     """Return the existing grader format and the first failed validation, if any."""
     try:
         item = json.loads(raw)
@@ -96,8 +92,13 @@ def check_output(raw, excerpts):
         return MISSING.copy(), "model_abstained"
     if not 1 <= len(operands) <= 8:
         return MISSING.copy(), "invalid_operands"
-    evidence = {p["id"]: normalize_text(p["text"]) for p in excerpts}
-    variables, citations = {}, []
+    evidence = {p["id"]: [clean for line in p["text"].splitlines() if (clean := normalize_text(line))]
+                for p in excerpts}
+    if contract and len(operands) != len(contract["operands"]):
+        return MISSING.copy(), "contract_operand_count"
+    if contract and len(operands) != OPERAND_COUNTS.get(contract["operation"]):
+        return MISSING.copy(), "contract_operation_unresolved"
+    variables, citations, links = {}, [], []
     for pos, operand in enumerate(operands, 1):
         if not isinstance(operand, dict):
             return {}, "invalid_shape"
@@ -106,17 +107,60 @@ def check_output(raw, excerpts):
                 or not isinstance(quote, str) or type(excerpt_id) is not int):
             return MISSING.copy(), "invalid_operand"
         quote = normalize_text(quote)
-        if len(quote) > 300 or not re.search(r"[a-z]{2,}", quote) or quote not in evidence.get(excerpt_id, ""):
+        lines = evidence.get(excerpt_id, [])
+        source = " ".join(lines)
+        spans = list(quote_occurrences(source, quote)) if quote else []
+        if len(quote) > 300 or not re.search(r"[a-z]{2,}", quote) or not spans:
             return MISSING.copy(), "quote_not_in_excerpt"
-        value = decimal_value(val.strip())
-        if value not in {decimal_value(m.group()) for m in NUMBER.finditer(quote)}:
+        try:
+            value, percentage = number_value(val.strip())
+        except DecimalException:
+            return MISSING.copy(), "invalid_operand"
+        cited = {number_value(m.group()) for m in NUMBER.finditer(source)
+                 if any(start <= m.start() and m.end() <= end for start, end in spans)}
+        if (value, percentage) not in cited:
+            if (-value, percentage) in cited:
+                return MISSING.copy(), "source_sign_mismatch"
+            if (value, not percentage) in cited:
+                return MISSING.copy(), "source_unit_mismatch"
             return MISSING.copy(), "number_not_in_quote"
+        if contract:
+            matches = [resolve_operand(lines, spans, value, percentage, expected,
+                                       contract.get("report_currency"))
+                       for expected in contract["operands"]]
+            linked = {i: cell for i, (cell, reason) in enumerate(matches) if reason is None}
+            if not linked:
+                return MISSING.copy(), matches[pos-1][1]
+            links.append(linked)
         variables[f"x{pos}"] = value
         citations.append(excerpt_id)
     try:
         value = calculate(expression, variables)
     except (SyntaxError, ValueError, DecimalException):
         return MISSING.copy(), "invalid_formula"
+    if contract:
+        if percent != (contract["output_unit"] == "percent"):
+            return MISSING.copy(), "result_unit_mismatch"
+        assignments = [
+            [links[operand][slot] for slot, operand in enumerate(order)]
+            for order in permutations(range(len(links)))
+            if all(slot in links[operand] for slot, operand in enumerate(order))
+        ]
+        if not assignments:
+            return MISSING.copy(), "contract_operands_unresolved"
+        expected_values = set()
+        with localcontext() as context:
+            context.prec = 24
+            for cells in assignments:
+                try:
+                    expected_values.add(expected_result(contract, cells))
+                except (ValueError, DecimalException):
+                    continue
+        if len(expected_values) != 1:
+            return MISSING.copy(), "contract_calculation_unresolved"
+        expected, = expected_values
+        if abs(value - expected) > max(Decimal("1e-18"), abs(expected) * Decimal("1e-21")):
+            return MISSING.copy(), "result_calculation_mismatch"
     text = format(value, "f")
     if "." in text:
         text = text.rstrip("0").rstrip(".")

@@ -30,7 +30,7 @@ SYSTEM = (
 RATES = {"openai": (0.75, 0.075, 4.50), "groq": (0.33, 0.17, 0.71)}
 
 
-def hosted_request(url, payload, key, retry):
+def hosted_request(url, payload, key, retry, *, max_retry_after=None):
     """Pass the bearer header on stdin so it stays out of arguments and logs."""
     attempts = 5 if retry else 1
     with tempfile.NamedTemporaryFile() as body, tempfile.NamedTemporaryFile() as headers:
@@ -59,7 +59,12 @@ def hosted_request(url, payload, key, retry):
                 for line in headers.read().decode("latin1", errors="ignore").splitlines():
                     if line.lower().startswith("retry-after:"):
                         try:
-                            delay = min(120, max(1, float(line.split(":", 1)[1].strip())))
+                            retry_after = float(line.split(":", 1)[1].strip())
+                            if max_retry_after is not None and retry_after > max_retry_after:
+                                raise RuntimeError(
+                                    f"Benchmark endpoint returned HTTP {status} (retry-after {retry_after:g} s)"
+                                )
+                            delay = min(120, max(1, retry_after))
                         except ValueError:
                             pass
                         break

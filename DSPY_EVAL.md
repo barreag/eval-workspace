@@ -23,6 +23,10 @@ The first development run exposed a calculator error on Activision's fixed asset
 
 On the DocFinQA Merck case, the filing excerpt contains both 319 and 88 in one sentence. The baseline returned the supported ratio 3.625. The extraction workflow copied the numbers correctly but repeated the sentence's introduction before the second number, so the second quote was not a verbatim span. It also requested multiplication by 100 for a ratio. The workflow abstained on the quote check before performing that calculation.
 
+## Later validator revision
+
+The [signed-citation repair and frozen financial holdout](DSPY_FINANCIAL_HOLDOUT.md) describe protocol 3. The protocol 2 experiment on this page used the original quote checker. Its results remain archived. The [local Qwen comparison](DSPY_LOCAL_QWEN_RESULTS.md) scores protocol 3 on the frozen holdout with the pinned 1.5B checkpoint.
+
 ## Reproduce
 
 Prepare the frozen packets described in [the row-aware answer protocol](ANSWER_V2.md). Set up a separate environment for the pinned DSPy and Optuna packages. From the eval workspace, use a local secret file outside both Git repositories.
@@ -36,7 +40,7 @@ python3 dspy_report.py --work-dir results/dspy --cohorts dev fresh
 python3 -m unittest discover
 ```
 
-The default working directory for the prompt, call cache, and output traces is the ignored `data/answer_eval/dspy`. Use a new working directory to rerun optimization after modifying its contract. An unchanged run resumes from cached requests and graded cases.
+For the archived protocol 2 commands, use the original evaluation source revision and its ignored `data/answer_eval/dspy` working directory. The current runner writes to `data/answer_eval/dspy-v3`. An unchanged run resumes from cached requests and graded cases.
 
 
 The archived results cover FinanceBench development and the DocFinQA replay. To complete the remaining cohorts after the provider quota resets, reuse the ignored working directory from the original run or copy the archived files from `results/dspy` into it. Keep the frozen prompt and use the same provider model.

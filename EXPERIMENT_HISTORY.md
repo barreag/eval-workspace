@@ -111,6 +111,14 @@ The frozen financial baseline was plain PyMuPDF with structured lexical search a
 
 On seven dev answers, the soft LLM tree boost lifted packed evidence completeness from **6/7 to 7/7**. Numeric accuracy stayed at **3/7**, and supported answers fell from **3/7 to 2/7**. Full Docling parsing on two CPU filings took **763.6 s for 24 pages**, and recall on their seven questions rose from **71.43% to 78.57%** with completion unchanged at **5/7**. Adding deterministic tree votes over Docling returned recall to **71.43%**. Applying Docling only to ranked pages kept packed completeness at **5/7** and reduced median packed tokens from **766 to 754**. A separately timed five-page parse took **257.7 s**. The Track 4 graph arms measured retrieval and packing. [Parsing, navigation, and answer replay](TRACK3_RESULTS.md) · [Graph and selective Docling results](TRACK4_RESULTS.md)
 
+## 8. Cited calculation, signed validation, and the frozen financial holdout
+
+The calculator workflow asks the model to cite operands, then checks those citations before doing the arithmetic. On the first hosted DSPy replay, prompt search kept the handwritten extraction instructions. The calculator tied FinanceBench development at **3/7** grounded answers and reduced DocFinQA wrong numeric answers from **6 to 2**, with more abstentions. [Hosted DSPy results](DSPY_RESULTS.md)
+
+Protocol 3 repaired accounting-sign checks and froze **21 questions across seven unused issuers**. The paired packer comparison left all 21 packets unchanged and scored **5/21** supported answers with Groq `gpt-oss-120b`. [Packer holdout](FINANCIAL_PACKER_HOLDOUT_RESULTS.md)
+
+The local Qwen2.5-1.5B replay used the same frozen packets. DSPy again kept the handwritten prompt. All three local arms scored **0/21** supported answers. The current prompt got **1/21** values right. The calculator abstained or returned truncated JSON on every question. [Local Qwen comparison](DSPY_LOCAL_QWEN_RESULTS.md)
+
 ## Evidence and reproducibility
 
 - The blind FinanceBench improvement applies to the query rewriting experiment. The **90.59%** result comes from the repeatedly used FinanceBench development set. FinQA tests within-page evidence ranking, and the FinRank validation uses curated passages.

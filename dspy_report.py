@@ -12,6 +12,8 @@ NAMES = {
     "new_finqa": "Previously unused FinQA (9 questions, 2 issuers)",
     "controls": "Empty evidence controls (4 questions)",
 }
+DEFAULT_COHORTS = tuple(NAMES)
+NAMES["financial_holdout"] = "Frozen full-filing financial holdout (21 questions, 7 issuers)"
 ARMS = {"baseline": "Current prompt", "handwritten": "Handwritten + calculator",
         "optimized": "DSPy + calculator"}
 
@@ -21,7 +23,7 @@ def p95(values):
     return values[ceil(len(values)*0.95)-1] / 1000
 
 
-def report(root, cohorts=NAMES):
+def report(root, cohorts=DEFAULT_COHORTS):
     print("| Cohort | Arm | Grounded correct | Numeric correct | Abstained | Wrong numeric | Invalid | Generation p95 s |")
     print("|---|---|---:|---:|---:|---:|---:|---:|")
     flips = []
@@ -89,6 +91,6 @@ def report(root, cohorts=NAMES):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, default=ROOT / "dspy")
-    parser.add_argument("--cohorts", nargs="+", choices=NAMES, default=list(NAMES))
+    parser.add_argument("--cohorts", nargs="+", choices=NAMES, default=DEFAULT_COHORTS)
     args = parser.parse_args()
     report(args.work_dir, args.cohorts)

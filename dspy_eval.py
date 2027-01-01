@@ -7,17 +7,33 @@ import os
 from pathlib import Path
 from time import perf_counter, sleep
 
+import excerpts as excerpt_packer
 from answer_cases import FINBENCH_TICKERS, ROOT, checked, read_lines
 from answer_eval import coverage, number, score_response
 from answer_v2 import packet_digest
 from case_study_eval import GROQ_MODEL, dollar_estimate, extract, hosted_request, request_body
 from dspy_answer import INSTRUCTIONS, SCHEMA, check_output
+from dspy_financial_holdout import MANIFEST as FINANCIAL_HOLDOUT, financial_holdout_cases, grade_holdout
 from excerpts import render_packet
 from retrieval import BM25
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
-COHORTS = ("dev", "fresh", "new_finqa", "controls")
+DEFAULT_COHORTS = ("dev", "fresh", "new_finqa", "controls")
+COHORTS = (*DEFAULT_COHORTS, "financial_holdout")
 TUNE_IDS = {"financebench_id_00605", "financebench_id_02987", "financebench_id_03029"}
+HOLDOUT_FORMAT = " Include the % sign if the requested answer is a percentage."
+PACKER_BASELINE = Path("results/financial_packer_groq.jsonl")
+PACKER_BASELINE_SHA = "548b4eb7d345a258d2df80294c7cbd03d4c246fe67fb1ad42c3795eec4e5e7eb"
+DIRECT_TEMPLATE_SHA = "34ac7935b30292d159619ee1e843d42effe2f8c63bd318201d51459d241a904f"
+OPERAND_FORMAT = (
+    "Return JSON with expression, operands, and percent. Operand order defines x1, x2, etc. "
+    "Each operand has value (a signed decimal string with % when quoted as a percent), "
+    "quote (verbatim text with its full source number and accounting marks), "
+    "and excerpt_id (the first number in the excerpt label). The expression uses only the "
+    "cited variables, arithmetic (+ - * /), parentheses, and unit constants "
+    "1, 2, 100, 1000, 1000000, 1000000000. Use the empty expression and empty operands "
+    "for missing evidence."
+)
 
 
 def append_json(path, data):
@@ -76,6 +92,8 @@ def new_finqa_cases():
 def cases(name):
     if name == "new_finqa":
         yield from new_finqa_cases()
+    elif name == "financial_holdout":
+        yield from financial_holdout_cases()
     elif name == "controls":
         for row, trace in archived_cases("fresh"):
             if row["has_control"]:
@@ -86,6 +104,8 @@ def cases(name):
 
 
 class Hosted:
+    model = GROQ_MODEL
+
     def __init__(self, key, path, delay):
         self.key = key
         self.path = path
@@ -102,7 +122,7 @@ class Hosted:
             sleep(remaining)
         self.last_start = start = perf_counter()
         try:
-            response = hosted_request(URL, payload, self.key, retry=True)
+            response = hosted_request(URL, payload, self.key, retry=True, max_retry_after=90)
         except RuntimeError as exc:
             if "json_validate_failed" not in str(exc):
                 raise
@@ -123,20 +143,24 @@ class Hosted:
 
     def operands(self, question, context, instructions, stage):
         payload = request_body("groq", question, context)
-        payload["messages"][0]["content"] = (
-            instructions + "\n\n"
-            "Return JSON with expression, operands, and percent. Operand order defines x1, x2, etc. "
-            "Each operand has value (a decimal string), quote (verbatim text with its source number), "
-            "and excerpt_id (the first number in the excerpt label). The expression uses only the "
-            "cited variables, arithmetic (+ - * /), parentheses, and unit constants "
-            "1, 2, 100, 1000, 1000000, 1000000000. Use the empty expression and empty operands "
-            "for missing evidence."
-        )
+        payload["messages"][0]["content"] = instructions + "\n\n" + OPERAND_FORMAT
         payload["response_format"]["json_schema"].update(name="financial_operands", schema=SCHEMA)
         return self.request(payload, stage)
 
+    def direct(self, question, context, stage):
+        return self.request(request_body("groq", question, context), stage)
 
-def optimize(transport, manifest):
+    def propose(self, messages, options):
+        payload = dict(model=self.model, messages=messages, temperature=options["temperature"],
+                       max_completion_tokens=1200, reasoning_effort="low")
+        if options.get("response_format") is not None:
+            payload["response_format"] = {"type": "json_object"}
+        if options.get("rollout_id") is not None:
+            payload["seed"] = options["rollout_id"]
+        return self.request(payload, "propose")["raw"]
+
+
+def optimize(transport, manifest, *, json_proposer=False):
     import dspy
 
     class FilingOperands(dspy.Signature):
@@ -144,19 +168,14 @@ def optimize(transport, manifest):
         context: str = dspy.InputField(desc="Numbered filing excerpts")
         raw: str = dspy.OutputField(desc="JSON operand extraction, expression, and percentage flag")
 
-    class HostedLM(dspy.BaseLM):
+    class TransportLM(dspy.BaseLM):
         def __call__(self, prompt=None, messages=None, **kwargs):
             opts = {**self.kwargs, **kwargs}
-            payload = dict(model=GROQ_MODEL, messages=messages or [{"role": "user", "content": prompt}],
-                           temperature=opts["temperature"], max_completion_tokens=1200,
-                           reasoning_effort="low")
-            if opts.get("response_format") is not None:
-                payload["response_format"] = {"type": "json_object"}
-            if opts.get("rollout_id") is not None:
-                payload["seed"] = opts["rollout_id"]
-            return [transport.request(payload, "propose")["raw"]]
+            return [transport.propose(messages or [{"role": "user", "content": prompt}], opts)]
 
-    class FilingAdapter(dspy.ChatAdapter):
+    proposer_adapter = dspy.JSONAdapter if json_proposer else dspy.ChatAdapter
+
+    class FilingAdapter(proposer_adapter):
         def __call__(self, lm, lm_kwargs, signature, demos, inputs):
             if list(signature.output_fields) == ["raw"]:
                 result = transport.operands(**inputs, instructions=signature.instructions, stage="tune")
@@ -175,7 +194,7 @@ def optimize(transport, manifest):
         (fit if case["case_id"] in TUNE_IDS else tune).append(example)
     if {e.case["group_id"] for e in fit} & {e.case["group_id"] for e in tune}:
         raise ValueError("Overlapping development issuers")
-    lm = HostedLM(GROQ_MODEL, cache=False)
+    lm = TransportLM(transport.model, cache=False)
     student = dspy.Predict(FilingOperands.with_instructions(INSTRUCTIONS))
     optimizer = dspy.MIPROv2(metric=metric, prompt_model=lm, task_model=lm, auto=None,
                              num_candidates=3, num_threads=1, max_bootstrapped_demos=0,
@@ -190,34 +209,81 @@ def optimize(transport, manifest):
             "tune_score": compiled.score}
 
 
-def evaluate(transport, output, name, prompt):
-    done = {(r["case_id"], r["arm"]) for r in read_lines(output)} if output.exists() else set()
+def packer_baseline(holdout_sha):
+    if (hashlib.sha256(PACKER_BASELINE.read_bytes()).hexdigest() != PACKER_BASELINE_SHA
+            or digest(request_body("groq", "", "")) != DIRECT_TEMPLATE_SHA):
+        raise ValueError("Archived direct baseline or prompt has changed")
+    rows = read_lines(PACKER_BASELINE)
+    if len({row["case_id"] for row in rows}) != len(rows) or any(
+        row["model"] != GROQ_MODEL or row["manifest"]["provider"] != "groq"
+        or row["manifest"]["manifest_sha256"] != holdout_sha for row in rows
+    ):
+        raise ValueError("Archived packer baseline does not match the holdout or model")
+    return {row["case_id"]: row["corrected"] for row in rows}
+
+
+def evaluate(transport, output, name, prompt, *, replay_packer_baseline=False):
+    holdout = name == "financial_holdout"
+    holdout_sha = hashlib.sha256(FINANCIAL_HOLDOUT.read_bytes()).hexdigest() if holdout else None
+    packer_sha = hashlib.sha256(Path(excerpt_packer.__file__).read_bytes()).hexdigest() if holdout else None
+    baseline = packer_baseline(holdout_sha) if holdout and replay_packer_baseline else {}
+    baseline_sha = PACKER_BASELINE_SHA if baseline else None
+    prompt_sha = digest(prompt)
+    prior = read_lines(output) if output.exists() else []
+    if holdout and any(row.get("holdout_sha256") != holdout_sha
+                       or row.get("holdout_packer_sha256") != packer_sha
+                       or row.get("baseline_sha256") != baseline_sha
+                       or row.get("prompt_sha256") != prompt_sha for row in prior):
+        raise ValueError("Use a new output file after a holdout, packer, baseline, or prompt revision")
+    done = {(r["case_id"], r["arm"]) for r in prior}
     base = "baseline"
+
     for case, archived in cases(name):
         packet = case["5"]
         context, excerpts = packet["context"], packet["excerpts"]
+        question = case["question"]
+        if holdout:
+            question += HOLDOUT_FORMAT
+        if baseline:
+            stored = baseline[case["case_id"]]
+            if stored["context_sha256"] != packet_digest(context):
+                raise ValueError(f"Archived baseline packet changed for {case['case_id']}")
+            archived = {"5": stored}
         for arm in (base, "handwritten", "optimized"):
             if (case["case_id"], arm) in done:
                 continue
             if arm == base:
-                response = (archived["5"] if archived else transport.request(
-                    request_body("groq", case["question"], context), name))
+                response = (archived["5"] if archived else transport.direct(question, context, name))
                 try:
                     answer = json.loads(response["raw"] or "{}")
                 except ValueError:
                     answer = {}
+                if not isinstance(answer, dict):
+                    answer = {}
                 validation = None
             else:
-                response = transport.operands(case["question"], context, prompt[arm], name)
-                answer, validation = check_output(response["raw"], excerpts)
-            grade = score_response(case, excerpts, answer)
+                response = transport.operands(question, context, prompt[arm], name)
+                answer, validation = check_output(response["raw"], excerpts, contract=case.get("contract"))
+            if holdout:
+                grade = grade_holdout(case, excerpts, answer)
+                if arm == base and baseline and any(response[k] != v for k, v in grade.items()):
+                    raise ValueError(f"Archived baseline grade changed for {case['case_id']}")
+                grade["answer"] = answer.get("a", "")
+                packed_complete = packet["packed_complete"]
+            else:
+                grade = score_response(case, excerpts, answer)
+                packed_complete = coverage(case, excerpts) == set(
+                    case["target"] if case["suite"] == "fresh" else case["gold_pages"]
+                )
             append_json(output, dict(
                 case_id=case["case_id"], group_id=case["group_id"], arm=arm,
-                model=GROQ_MODEL, reference=case["answer"],
+                model=transport.model, reference=case["answer"],
                 citation_scored=case["citation_scored"], from_archive=bool(archived and arm == base),
-                packed_complete=coverage(case, excerpts) == set(
-                    case["target"] if case["suite"] == "fresh" else case["gold_pages"]
-                ),
+                packed_complete=packed_complete,
+                holdout_sha256=holdout_sha,
+                holdout_packer_sha256=packer_sha,
+                baseline_sha256=baseline_sha,
+                prompt_sha256=prompt_sha,
                 context_sha256=packet_digest(context), raw=response["raw"],
                 validation=validation, **grade,
                 **{k: response[k] for k in ("input_tokens", "output_tokens", "cached_tokens",
@@ -229,9 +295,10 @@ def evaluate(transport, output, name, prompt):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key-file", type=Path)
-    parser.add_argument("--work-dir", type=Path, default=ROOT / "dspy")
+    parser.add_argument("--work-dir", type=Path, default=ROOT / "dspy-v3")
     parser.add_argument("--delay", type=float, default=3.0)
-    parser.add_argument("--cohorts", nargs="+", choices=COHORTS, default=COHORTS)
+    parser.add_argument("--cohorts", nargs="+", choices=COHORTS, default=DEFAULT_COHORTS)
+    parser.add_argument("--replay-packer-baseline", action="store_true")
     args = parser.parse_args()
     key = args.key_file.read_text().strip() if args.key_file else os.environ.get("GROQ_API_KEY")
     if not key:
@@ -239,8 +306,9 @@ def main():
     args.work_dir.mkdir(parents=True, exist_ok=True)
     provider = Hosted(key, args.work_dir / "calls.jsonl", args.delay)
     prompt_path = args.work_dir / "prompt.json"
-    manifest = dict(protocol=2, model=GROQ_MODEL, dspy_version="3.2.1", seed=42,
-                    calculator_sha256=hashlib.sha256(Path("dspy_answer.py").read_bytes()).hexdigest())
+    manifest = dict(protocol=3, model=GROQ_MODEL, dspy_version="3.2.1", seed=42,
+                    calculator_sha256=hashlib.sha256(Path("dspy_answer.py").read_bytes()).hexdigest(),
+                    citations_sha256=hashlib.sha256(Path("financial_citations.py").read_bytes()).hexdigest())
     if prompt_path.exists():
         prompt = json.loads(prompt_path.read_text())
         if any(prompt[k] != v for k, v in manifest.items()):
@@ -250,7 +318,8 @@ def main():
         prompt_path.write_text(json.dumps(prompt, indent=2) + "\n")
     print("DSPy prompt frozen", flush=True)
     for name in args.cohorts:
-        evaluate(provider, args.work_dir / f"{name}.jsonl", name, prompt)
+        evaluate(provider, args.work_dir / f"{name}.jsonl", name, prompt,
+                 replay_packer_baseline=args.replay_packer_baseline)
 
 
 if __name__ == "__main__":

@@ -20,11 +20,11 @@ from case_study_eval import (
 GROQ_DELAY_SECONDS = 9
 
 
-def call_hosted(provider, url, key, question, context):
+def call_hosted(provider, url, key, question, context, *, max_retry_after=None):
     payload = request_body(provider, question, context)
     start = perf_counter()
     try:
-        response = hosted_request(url, payload, key, retry=True)
+        response = hosted_request(url, payload, key, retry=True, max_retry_after=max_retry_after)
     except RuntimeError as exc:
         if "json_validate_failed" in str(exc):
             elapsed = 1000 * (perf_counter() - start)

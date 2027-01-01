@@ -1,0 +1,27 @@
+{
+  "protocol": "3-local",
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "checkpoint_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "dspy_version": "3.2.1",
+  "seed": 42,
+  "answer_tokens": 192,
+  "proposal_tokens": 256,
+  "direct_template_sha256": "bc839700362bbfad5b34d2170d6fc6a8b1cf6e0446b412117620b4e7f92a0b86",
+  "operand_format_sha256": "ef93645ac6763586b5dbcf760d1a80dc9ab1210dd0ec5e32f5b11040cd2a5559",
+  "calculator_sha256": "20a9333dbdd561710798de677f14b6fbbe1ae1e57dcc47b82093a09cc5c78078",
+  "citations_sha256": "5a482ed6db7d54f0c569e1a863182efd00c58c8e5918784411dea118ae7d6a15",
+  "fit_ids": [
+    "financebench_id_00605",
+    "financebench_id_02987",
+    "financebench_id_03029"
+  ],
+  "tune_ids": [
+    "financebench_id_05718",
+    "financebench_id_03471",
+    "financebench_id_03849",
+    "financebench_id_03531"
+  ],
+  "handwritten": "Read only the numbered filing excerpts. Match the requested metric, company, fiscal period, and units. Identify every source value needed before choosing the calculation. Give each value a short verbatim quote that contains the number and identifies its row or meaning. Accounting parentheses are negative. Preserve the source sign and any percent sign. Use x1, x2, and so on in the order of the operands. For a direct signed lookup use x1. Make any requested magnitude conversion explicit in the expression. For a calculation return a formula in those variables. Convert units explicitly. For a calculated percentage multiply the fractional result by 100 in the expression. A quoted percentage is already on that scale. Set percent to true in both cases. If an operand is missing or the period cannot be verified, return an empty expression, no operands, and percent false.",
+  "optimized": "Read only the numbered filing excerpts. Match the requested metric, company, fiscal period, and units. Identify every source value needed before choosing the calculation. Give each value a short verbatim quote that contains the number and identifies its row or meaning. Accounting parentheses are negative. Preserve the source sign and any percent sign. Use x1, x2, and so on in the order of the operands. For a direct signed lookup use x1. Make any requested magnitude conversion explicit in the expression. For a calculation return a formula in those variables. Convert units explicitly. For a calculated percentage multiply the fractional result by 100 in the expression. A quoted percentage is already on that scale. Set percent to true in both cases. If an operand is missing or the period cannot be verified, return an empty expression, no operands, and percent false.",
+  "tune_score": 0.0
+}
